@@ -134,3 +134,35 @@ summary { width: fit-content; cursor: pointer; margin-top: 14px; font-weight: 50
     .actions .primary { padding: 10px 12px }
     .tutor { padding: 9px 12px }
 }
+
+#publications .row { grid-template-columns: 54px minmax(0,1fr) }
+#publications strong { color: var(--ink) }
+#publications p { font-size: .89rem }
+#publications details p { line-height: 1.75; font-size: .98rem }
+#publications details { overflow-wrap: anywhere }
+#publications h3 { text-wrap: pretty }
+#links { gap: clamp(12px,1.5vw,24px) }
+.tutor-page h1 { font-size: clamp(3rem,5.25vw,4.6rem); line-height: 1.05; letter-spacing: -.05em }
+.tutor-page h2 { font: 600 clamp(1.75rem,3vw,2.4rem)/1.35 system-ui,sans-serif; letter-spacing: -.025em }
+.tutor-page h3 { line-height: 1.5; letter-spacing: normal }
+.tutor-page .lead { font: 500 1.33rem/1.6 system-ui,sans-serif }
+.tutor-page p { line-height: 1.85 }
+.tutor-page .samples { margin-block: 1.5em 1em }
+.tutor-page summary { margin: 0; padding: 12px 0; width: 100%; border-top: 1px solid var(--line) }
+.tutor-page details p { margin: 0 0 1em }
+.tutor-page .resources { margin-top: 0 }
+.tutor-page .actions + .resources { margin-top: 24px }
+.tutor-page .resources a { overflow-wrap: anywhere }
+.tutor-page iframe { display: block; border: 0; border-radius: 10px; width: 100%; background: #fff }
+.tutor-page footer { display: flex; justify-content: space-between; padding-block: 32px }
+.tutor-page .intro, .tutor-page section > div { min-width: 0 }
+@media (min-width: 961px) and (max-width: 1060px) {
+    nav { gap: 10px; font-size: .77rem }
+    #links { gap: 12px }
+}
+@media (max-width: 760px) {
+    #publications .row { grid-template-columns: 1fr }
+    .tutor-page h1 { font-size: clamp(1.95rem,9.7vw,4rem) }
+    .tutor-page .label { letter-spacing: .03em }
+    .tutor-page .cv { font-size: .8rem }
+}
