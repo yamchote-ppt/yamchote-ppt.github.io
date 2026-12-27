@@ -41,1260 +41,188 @@
 
         gtag('config', 'G-9VT36QFMKJ');
         </script>
-
-        <!-- Ensure CSS loads properly on GitHub Pages -->
-        <link rel="stylesheet" href="./assets/css/bootstrap.min.css">
-        <link rel="stylesheet" href="./assets/css/style.css">
-
-        <!-- ===== MODERN ACADEMIC REDESIGN ===== -->
-        <style>
-        /* --- CSS Variables --- */
-        :root {
-            --bg-primary: #0d1117;
-            --bg-secondary: #161b27;
-            --bg-elevated: #1e2535;
-            --accent-red: #E31C25;
-            --accent-red-dim: rgba(227, 28, 37, 0.12);
-            --accent-red-glow: rgba(227, 28, 37, 0.35);
-            --text-primary: #e8edf2;
-            --text-secondary: #8892a4;
-            --border: rgba(255, 255, 255, 0.07);
-            --border-accent: rgba(227, 28, 37, 0.35);
-            --radius: 10px;
-            --radius-sm: 6px;
-            --transition: all 0.25s ease;
-        }
-
-        /* --- Global --- */
-        html { scroll-behavior: smooth; }
-        body { background: var(--bg-primary) !important; color: var(--text-primary); }
-        section { background: var(--bg-primary); scroll-margin-top: 64px; }
-        #about { background: var(--bg-secondary) !important; }
-        #resume { background: var(--bg-primary) !important; }
-        #portfolio { background: var(--bg-secondary) !important; }
-        #contact { background: var(--bg-primary) !important; }
-
-        /* --- Modern Sticky Nav --- */
-        #modern-nav {
-            position: fixed;
-            top: 0; left: 0; right: 0;
-            z-index: 2000;
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            background: rgba(13, 17, 23, 0.88);
-            border-bottom: 1px solid var(--border);
-            height: 60px;
-            display: flex;
-            align-items: center;
-        }
-        .mnav-inner {
-            max-width: 1170px;
-            width: 100%;
-            margin: 0 auto;
-            padding: 0 24px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-        }
-        .mnav-brand {
-            font-size: 1.05rem;
-            font-weight: 700;
-            color: var(--text-primary);
-            letter-spacing: 0.3px;
-            white-space: nowrap;
-            text-decoration: none;
-        }
-        .mnav-brand span { color: var(--accent-red); }
-        .mnav-links {
-            display: flex;
-            list-style: none;
-            padding: 0; margin: 0;
-            gap: 2px;
-        }
-        .mnav-links li a {
-            display: block;
-            padding: 7px 14px;
-            color: var(--text-secondary);
-            font-size: 0.83rem;
-            font-weight: 500;
-            border-radius: var(--radius-sm);
-            transition: var(--transition);
-            text-decoration: none;
-        }
-        .mnav-links li a:hover {
-            color: var(--text-primary);
-            background: rgba(255,255,255,0.06);
-            text-decoration: none;
-        }
-        .mnav-actions {
-            display: flex;
-            gap: 8px;
-            align-items: center;
-        }
-        .mnav-actions a {
-            padding: 6px 14px;
-            border-radius: var(--radius-sm);
-            font-size: 0.8rem;
-            font-weight: 500;
-            transition: var(--transition);
-            color: var(--text-secondary);
-            border: 1px solid var(--border);
-            text-decoration: none;
-            white-space: nowrap;
-        }
-        .mnav-actions a:hover {
-            color: var(--text-primary);
-            border-color: rgba(255,255,255,0.2);
-            text-decoration: none;
-        }
-        .mnav-actions a.mnav-cta {
-            background: var(--accent-red);
-            color: #fff;
-            border-color: transparent;
-        }
-        .mnav-actions a.mnav-cta:hover {
-            background: #c0171f;
-            transform: translateY(-1px);
-            box-shadow: 0 4px 14px var(--accent-red-glow);
-        }
-        .mnav-hamburger {
-            display: none;
-            background: none;
-            border: 1px solid var(--border);
-            color: var(--text-primary);
-            padding: 6px 10px;
-            border-radius: var(--radius-sm);
-            cursor: pointer;
-            font-size: 1.1rem;
-        }
-        @media (max-width: 767px) {
-            .mnav-links, .mnav-actions { display: none !important; }
-            .mnav-hamburger { display: flex; align-items: center; }
-        }
-
-        /* Hide old nav buttons on desktop, keep hamburger toggle accessible */
-        @media (min-width: 768px) {
-            #home header .social-media { display: none !important; }
-            #home header .main-nav .my-toogle { display: none !important; }
-        }
-
-        /* Offset hero for fixed nav */
-        #home { padding-top: 60px; }
-        #home .copy-right { display: none !important; }
-
-        /* --- Hero Section --- */
-        #home .my-wrapper { padding-top: 5.5rem; padding-bottom: 5.5rem; }
-        .hero-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: var(--accent-red-dim);
-            border: 1px solid var(--border-accent);
-            border-radius: 100px;
-            padding: 5px 16px;
-            font-size: 0.76rem;
-            font-weight: 600;
-            color: #ff9090;
-            letter-spacing: 0.8px;
-            text-transform: uppercase;
-            margin-bottom: 1.4rem;
-        }
-        .hero-pill::before {
-            content: '';
-            width: 6px; height: 6px;
-            border-radius: 50%;
-            background: var(--accent-red);
-            animation: pulse-dot 2s infinite;
-        }
-        @keyframes pulse-dot {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.5; transform: scale(0.7); }
-        }
-        .hero-name {
-            font-size: 3.6rem;
-            font-weight: 700;
-            color: #ffffff;
-            line-height: 1.1;
-            letter-spacing: -0.5px;
-            margin-bottom: 0.4rem;
-        }
-        .hero-name .hero-accent { color: var(--accent-red); }
-        @media (max-width: 768px) { .hero-name { font-size: 2.4rem; } }
-        .hero-thai {
-            font-size: 0.98rem;
-            color: var(--text-secondary);
-            margin-bottom: 1.5rem;
-        }
-        .hero-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 1.2rem;
-        }
-        .hero-tag {
-            background: var(--bg-elevated);
-            border: 1px solid var(--border);
-            color: var(--text-secondary);
-            padding: 4px 13px;
-            border-radius: 100px;
-            font-size: 0.77rem;
-            font-weight: 500;
-        }
-        .hero-affiliation {
-            font-size: 0.87rem;
-            color: var(--text-secondary);
-            margin-bottom: 2rem;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .hero-affiliation::before {
-            content: '';
-            display: inline-block;
-            width: 22px; height: 2px;
-            background: var(--accent-red);
-            flex-shrink: 0;
-        }
-        .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
-        .hero-cta a {
-            padding: 10px 22px;
-            border-radius: var(--radius-sm);
-            font-size: 0.87rem;
-            font-weight: 600;
-            letter-spacing: 0.3px;
-            transition: var(--transition);
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            text-decoration: none;
-        }
-        .hero-btn-primary {
-            background: var(--accent-red);
-            color: #fff !important;
-        }
-        .hero-btn-primary:hover {
-            background: #c0171f !important;
-            transform: translateY(-2px) !important;
-            box-shadow: 0 8px 24px var(--accent-red-glow) !important;
-            text-decoration: none !important;
-        }
-        .hero-btn-outline {
-            background: transparent;
-            color: var(--text-primary) !important;
-            border: 1px solid var(--border);
-        }
-        .hero-btn-outline:hover {
-            background: var(--bg-elevated) !important;
-            border-color: rgba(255,255,255,0.18) !important;
-            transform: translateY(-2px) !important;
-            text-decoration: none !important;
-        }
-
-        /* Hide old hero elements */
-        #home .welcome-box { display: none !important; }
-        #home .name-box { display: none !important; }
-        #home .inter { display: none !important; }
-        #home .line { display: none !important; }
-        #home .my-wrapper .inter { display: none !important; }
-
-        /* --- Section Labels --- */
-        .inter h6 {
-            font-size: 0.68rem !important;
-            letter-spacing: 3px !important;
-            color: rgba(255,255,255,0.15) !important;
-            font-weight: 400 !important;
-        }
-
-        /* --- About Section --- */
-        #about .left-wrapper .title h2 {
-            font-size: 1.45rem;
-            line-height: 1.6;
-            color: var(--text-primary);
-            font-weight: 700;
-        }
-        #about .left-wrapper .title h2 span { color: var(--accent-red); }
-        #about .left-wrapper .title p {
-            color: var(--text-secondary);
-            font-size: 0.88rem;
-            line-height: 1.8;
-            margin-top: 1rem;
-        }
-        #about .right-wrapper ._ol_ew_xs {
-            color: var(--text-secondary);
-            font-size: 0.87rem;
-            line-height: 1.8;
-            background: var(--bg-elevated);
-            border-left: 3px solid var(--accent-red);
-            padding: 14px 18px;
-            border-radius: 0 var(--radius) var(--radius) 0;
-            margin-bottom: 1rem;
-        }
-        #about .right-wrapper h5 {
-            color: var(--text-primary);
-            font-size: 0.82rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            margin-bottom: 0.75rem;
-        }
-        #about .right-wrapper ._re_uy_iu ol li {
-            color: var(--text-secondary);
-            font-size: 0.82rem;
-            line-height: 1.7;
-            padding: 5px 0;
-            border-bottom: 1px solid var(--border);
-        }
-        #about .right-wrapper ._re_uy_iu ol li:last-child { border-bottom: none; }
-
-        /* --- Resume Section --- */
-        #resume .head h2 {
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: var(--text-primary);
-            padding-bottom: 0.5rem;
-            margin-bottom: 1.5rem;
-            display: inline-block;
-            position: relative;
-        }
-        #resume .head h2::after {
-            content: '';
-            position: absolute;
-            bottom: 0; left: 0;
-            width: 100%; height: 2px;
-            background: linear-gradient(to right, var(--accent-red), transparent);
-        }
-        #resume .list-inner ol {
-            position: relative;
-            padding-left: 1.75rem;
-        }
-        #resume .list-inner ol::before {
-            content: '';
-            position: absolute;
-            left: 7px; top: 8px; bottom: 8px;
-            width: 2px;
-            background: linear-gradient(to bottom, var(--accent-red) 0%, rgba(227,28,37,0.1) 100%);
-        }
-        #resume .list-inner ol li {
-            position: relative;
-            margin-bottom: 0.6rem;
-        }
-        #resume .list-inner ol li::before {
-            content: '';
-            position: absolute;
-            left: -16px; top: 13px;
-            width: 8px; height: 8px;
-            border-radius: 50%;
-            background: var(--accent-red);
-            border: 2px solid var(--bg-primary);
-            z-index: 1;
-        }
-        .exp-toggle {
-            background: var(--bg-elevated) !important;
-            color: var(--text-primary) !important;
-            border: 1px solid var(--border) !important;
-            border-radius: var(--radius-sm) !important;
-            padding: 8px 14px !important;
-            font-size: 0.84rem !important;
-            box-shadow: none !important;
-            transition: var(--transition) !important;
-        }
-        .exp-toggle:hover {
-            border-color: var(--border-accent) !important;
-            background: rgba(227, 28, 37, 0.08) !important;
-        }
-        .exp-arrow { color: var(--accent-red) !important; }
-        .exp-detail h6 { color: var(--accent-red); font-size: 0.8rem; margin-bottom: 4px; }
-        .exp-detail > span {
-            display: inline-block !important;
-            font-size: 0.73rem !important;
-            color: var(--text-secondary) !important;
-            background: var(--bg-elevated) !important;
-            padding: 2px 10px !important;
-            border-radius: 100px !important;
-            margin-bottom: 8px !important;
-            border: 1px solid var(--border) !important;
-        }
-        .exp-detail p { color: var(--text-secondary); font-size: 0.82rem; line-height: 1.7; }
-        .exp-detail p > span { background: none !important; padding: 0 !important; border-radius: 0 !important; color: var(--text-primary) !important; font-weight: 600 !important; display: inline !important; border: none !important; }
-        .exp-detail a { color: var(--accent-red); }
-
-        /* --- Portfolio / Tabs --- */
-        .nav-tabs { border-bottom: 1px solid var(--border) !important; margin-bottom: 1.5rem; gap: 2px; }
-        .nav-tabs .nav-link {
-            color: var(--text-secondary) !important;
-            border: none !important;
-            border-bottom: 2px solid transparent !important;
-            border-radius: 0 !important;
-            padding: 9px 18px !important;
-            font-size: 0.84rem !important;
-            font-weight: 500 !important;
-            background: transparent !important;
-            transition: var(--transition) !important;
-        }
-        .nav-tabs .nav-link:hover { color: var(--text-primary) !important; }
-        .nav-tabs .nav-link.active {
-            color: var(--text-primary) !important;
-            border-bottom: 2px solid var(--accent-red) !important;
-        }
-
-        /* --- Skills Section (What I Can Do) --- */
-        #skills .center-three-wrapper ._re_uy_iu > span,
-        #skills .right-three-wrapper ._re_uy_iu > span {
-            display: block !important;
-            font-size: 0.73rem !important;
-            font-weight: 700 !important;
-            letter-spacing: 2px !important;
-            text-transform: uppercase !important;
-            color: var(--accent-red) !important;
-            margin-bottom: 1rem !important;
-            padding-bottom: 0.5rem !important;
-            border-bottom: 1px solid var(--border-accent) !important;
-        }
-        #skills .center-three-wrapper ul li,
-        #skills .right-three-wrapper ul li {
-            padding: 6px 0;
-            border-bottom: 1px solid var(--border);
-            font-size: 0.82rem;
-            color: var(--text-secondary);
-        }
-        #skills .center-three-wrapper ul li:last-child,
-        #skills .right-three-wrapper ul li:last-child { border-bottom: none; }
-        #skills .center-three-wrapper ul li B,
-        #skills .right-three-wrapper ul li B { color: var(--text-primary); font-weight: 600; }
-        #skills .center-three-wrapper ul li p,
-        #skills .right-three-wrapper ul li p { color: var(--text-secondary); font-size: 0.78rem; margin: 0; }
-        #skills .left-three-wrapper .title h4 {
-            font-size: 0.73rem; font-weight: 700; letter-spacing: 2px;
-            text-transform: uppercase; color: var(--accent-red); margin-bottom: 1rem;
-        }
-        #skills .left-three-wrapper .title h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 4px; }
-        #skills .left-three-wrapper .title h3 span { color: var(--accent-red); }
-        #skills .left-three-wrapper .title h3 p { font-size: 0.78rem; color: var(--text-secondary); margin: 2px 0 10px; }
-
-        /* --- Contact --- */
-        #contact .heading h2 { font-size: 1.8rem; font-weight: 700; color: var(--text-primary); margin-bottom: 1.2rem; }
-        #contact .row { align-items: center; gap: 4px; }
-        #contact .row p { color: var(--text-secondary) !important; font-size: 0.9rem; margin-right: 6px; }
-        #contact .row a { color: var(--accent-red) !important; font-weight: 500; font-size: 0.9rem; }
-        #contact .row span { color: var(--text-primary) !important; font-size: 0.9rem; }
-
-        /* --- Project cards refinement --- */
-        .project-card { background: var(--bg-elevated) !important; border-color: var(--border) !important; }
-        .project-card:hover { box-shadow: 0 6px 20px rgba(227,28,37,0.15) !important; }
-        .card-body p { color: var(--text-secondary) !important; }
-        .tech-tag, .author-tag { background: var(--bg-secondary) !important; border-color: var(--border) !important; color: var(--text-secondary) !important; }
-        .author-tag a { color: var(--text-secondary) !important; }
-        .author-tag a:hover { color: var(--accent-red) !important; }
-
-        /* Workshop gallery */
-        ._ok-vd_zs figure img { border-radius: var(--radius-sm); transition: filter 0.3s, transform 0.3s; }
-        ._ok-vd_zs figure:hover img { filter: brightness(1.05); }
-        </style>
-    <link rel="stylesheet" href="profile.css">
+        <link rel="stylesheet" href="profile.css?v=personal-2">
     </head>
-    <!-- =================Body Started==================== -->
-    <body>
-
-        <!-- ===== Modern Sticky Navigation ===== -->
-        <nav id="modern-nav">
-            <div class="mnav-inner">
-                <a href="#home" class="mnav-brand">P<span>.</span> Yamchote</a>
-                <ul class="mnav-links">
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#resume">CV</a></li>
-                    <li><a href="#portfolio">Portfolio</a></li>
-                    <li><a href="teaching.html">Teaching</a></li>
-                    <li><a href="discrete-ebook.html">Discrete Book</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-                <div class="mnav-actions">
-                    <a href="https://github.com/yamchote-ppt" target="_blank">GitHub</a>
-                    <a href="https://linkedin.com/in/phaphontee-yamchote" target="_blank">LinkedIn</a>
-                    <a href="resume.html" class="mnav-cta">Resume</a>
-                </div>
-                <button class="mnav-hamburger" onclick="show_menu()" aria-label="Open menu">
-                    Menu
-                </button>
+<body id="home">
+    <a class="skip" href="#about">Skip to profile</a>
+    <header>
+        <nav class="wrap" aria-label="Main">
+            <a class="brand" href="#home">P<span>.</span> Yamchote</a>
+            <button id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+            <div id="links">
+                <a href="#about">About</a>
+                <a href="#teaching">Teaching</a>
+                <a href="#education">Education</a>
+                <a href="#experience">Experience</a>
+                <a href="#portfolio">Portfolio</a>
+                <a href="#skills">Skills</a>
+                <a href="#contact">Contact</a>
             </div>
+            <a class="cv" href="resume.html">CV<span aria-hidden="true" class="arrow"></span></a>
         </nav>
-
-        <!-- =================================********================================= -->
-        <div id="show_menuitems" class="my-menu">
-            <div class="menu-box">
-                <span>
-                    <button type="button" onclick="hide_menu()" aria-label="Close menu">×</button>
-                </span>
-                <ul>
-                    <li><a onclick="hide_menu()" href="#home">Home</a></li>
-                    <li><a onclick="hide_menu()" href="#about">ABOUT ME</a></li>
-                    <li><a onclick="hide_menu()" href="#resume">Resume</a></li>
-                    <li><a onclick="hide_menu()" href="#portfolio">Portfolio</a></li>
-                    <li><a href="teaching.html">Teaching</a></li>
-                    <li><a onclick="hide_menu()" href="#contact">Contact</a></li>
-                    <li><a onclick="hide_menu()" href="discrete-ebook.html">Discrete Book</a></li>
-                    <li><a onclick="hide_menu()" href="TutorContact.html">Tutor</a></li>
-                </ul>
+    </header>
+    <main class="wrap">
+        <section id="about">
+            <div class="intro">
+                <div class="label">Data Scientist · Educator</div>
+                <h1>Phaphontee<br>Yamchote<span>.</span></h1>
+                <p class="thai" lang="th">ปพนธีร์ แย้มโชติ (เต้ย)</p>
+                <p>I’m Toey, a mathematician by training. I work as a data scientist at <b>Western Digital</b> and teach mathematics and programming. I’m also a Ph.D. candidate in Computer Science at <b>Mahidol University</b>.</p>
+                <div class="actions">
+                    <a class="primary" href="teaching.html">Course materials<span aria-hidden="true" class="arrow"></span></a>
+                    <a href="#portfolio">Projects &amp; training ↓</a>
+                </div>
             </div>
+            <img class="portrait" src="assets/images/APAM2022/APAM2022_3_1.jpg" width="1613" height="1212" alt="Phaphontee Yamchote speaking in a lecture hall">
+        </section>
+
+        <section id="teaching">
+            <div class="heading"><div class="label">01 / Teaching</div><h2>How I teach</h2></div>
+            <div>
+                <p class="lead">I teach to help students learn, and I keep learning so I can teach better.</p>
+                <p>When I teach an algorithm, I like to start with an example small enough to work through by hand. Once students can explain each step, we write the program and see what happens when the input changes.</p>
+                <div class="resources">
+                    <a href="teaching.html">Southeast Asia University courses<span aria-hidden="true" class="arrow"></span></a>
+                    <a href="discrete-ebook.html">Discrete Mathematics · Online book<span aria-hidden="true" class="arrow"></span></a>
+                    <a href="teaching/genAISAU.html">AI prompting workshop<span aria-hidden="true" class="arrow"></span></a>
+                    <a href="TutorContact.html">Tutoring · <span lang="th">เรียนพิเศษ</span><span aria-hidden="true" class="arrow"></span></a>
+                </div>
+            </div>
+        </section>
+
+        <div id="resume">
+            <section id="education">
+                <div class="heading"><div class="label">02 / Education</div><h2>From mathematics to computer science</h2></div>
+                <div>
+                    <article class="row">
+                        <span class="date">2021 – Present</span>
+                        <div><h3>Mahidol University</h3><strong>Ph.D. candidate in Computer Science</strong>
+                        <p>At the Faculty of ICT, I’ve studied computational theory, algorithm design and machine learning.</p></div>
+                    </article>
+                    <article class="row">
+                        <span class="date">2012 – 2016<br>2017 – 2021</span>
+                        <div><h3>Chulalongkorn University</h3><strong>B.Sc. and M.Sc. in Mathematics</strong>
+                        <p>I studied pure and applied mathematics as an undergraduate and pursued mathematical logic during my master’s degree.</p></div>
+                    </article>
+                </div>
+            </section>
+
+            <section id="experience">
+                <div class="heading"><div class="label">03 / Experience</div><h2>Where I’ve worked</h2></div>
+                <div>
+                    <article class="row">
+                        <span class="date">Sep 2026 – Present</span>
+                        <div><h3>Western Digital</h3><strong>Scientist 2, Data Science</strong>
+                        <p>I work with manufacturing engineers to analyze production data and build tools they can use to explore it.</p></div>
+                    </article>
+                    <article class="row">
+                        <span class="date">2026</span>
+                        <div><h3>AXONS</h3><strong>Data Scientist / AI Developer</strong>
+                        <p>I worked with data engineering and AI teams on machine learning applications.</p></div>
+                    </article>
+                    <article class="row">
+                        <span class="date">Started<br>Jun 2025</span>
+                        <div><h3>Southeast Asia University</h3><strong>Lecturer in Computer Science and Engineering</strong>
+                        <p>I taught discrete mathematics, data structures, algorithms and programming to IT students.</p></div>
+                    </article>
+                    <article class="row">
+                        <span class="date">Started<br>Oct 2024</span>
+                        <div><h3>We-Stride Institute of Technology</h3><strong>Data Science and Analytics Mentor</strong>
+                        <p>I taught mathematics and Python and mentored bootcamp and master’s students on their data science projects.</p></div>
+                    </article>
+                    <article class="row">
+                        <span class="date">2024 – 2025</span>
+                        <div><h3>Fusion Solution</h3><strong>Data and AI Engineer · Machine Learning Consultant</strong>
+                        <p>I built data pipelines, developed models for retail and taught clients how to train models in Azure Machine Learning.</p></div>
+                    </article>
+                    <details>
+                        <summary>Earlier roles and internships</summary>
+                        <div class="earlier">
+                            <p><b>2024 · JAIST, Japan</b> — Intern at the Japan Advanced Institute of Science and Technology.</p>
+                            <p><b>2023 – 2024 · Chanpradittaram-Wittayakom School</b> — Invited teacher of mathematics and computing.</p>
+                            <p><b>2022 – 2023 · Mahidol University</b> — Assistant data scientist at the Faculty of ICT.</p>
+                            <p><b>2020 – 2021 · KPMG Phoomchai Audit</b> — Data analyst working on audit dashboards and automation.</p>
+                        </div>
+                    </details>
+                </div>
+            </section>
         </div>
-            <!-- =================================********================================= -->
-            <section id="home">
-                <div class="container">
-                    <div class="row">
-                        <div class="my-wrapper">
-                            <div class="hero-pill">Data Scientist &nbsp;·&nbsp; Educator</div>
-                            <h1 class="hero-name">Phaphontee <span class="hero-accent">Yamchote</span></h1>
-                            <p class="hero-thai">ปพนธีร์ แย้มโชติ &nbsp;(เต้ย)</p>
-                            <div class="hero-tags">
-                                <span class="hero-tag">Machine Learning</span>
-                                <span class="hero-tag">Programming</span>
-                                <span class="hero-tag">Data Science</span>
-                                <span class="hero-tag">Mathematics</span>
-                            </div>
-                            <p class="hero-affiliation">Western Digital &nbsp;·&nbsp; Ph.D. Candidate, Mahidol University</p>
-                            <div class="hero-cta">
-                                <a href="teaching.html" class="hero-btn-primary">Teaching</a>
-                                <a href="#portfolio" class="hero-btn-outline">Projects &amp; Training</a>
-                                <a href="#contact" class="hero-btn-outline">Contact</a>
-                            </div>
+
+        <section id="portfolio">
+            <div class="heading"><div class="label">04 / Portfolio</div><h2>Projects &amp; training</h2></div>
+            <div>
+                <article id="project">
+                    <h3>Rounding a balance sheet</h3>
+                    <p>Rounding each line independently can leave a financial statement with totals that no longer add up. I used integer programming to choose which entries to round up or down while keeping the totals consistent.</p>
+                </article>
+                <article>
+                    <h3>Allocating savings across interest rate tiers</h3>
+                    <p>If a bank pays different rates on different parts of a balance, how should a fixed amount be split across accounts? I built an optimization model to compare possible allocations.</p>
+                    <a href="https://github.com/yamchote-ppt/maximizeInterestProfit">View the project on GitHub<span aria-hidden="true" class="arrow"></span></a>
+                </article>
+                <article>
+                    <h3>Submitting machine learning jobs</h3>
+                    <p>I built a Streamlit interface where users can submit training jobs for Celery workers to process in the background.</p>
+                    <a href="assets/streamlit%20web%20app%20UI.pdf">View the interface (PDF)<span aria-hidden="true" class="arrow"></span></a>
+                </article>
+                <article>
+                    <h3>Retail and logistics</h3>
+                    <p>My retail work included moving data into Microsoft Fabric using PySpark. In a logistics project, I worked on recommending order quantities and fitting orders into available truck capacity.</p>
+                </article>
+                <article id="training">
+                    <h3>Workshops and training</h3>
+                    <p>I’ve taught Azure Machine Learning at DoHome and demand forecasting at Siam City Cement, alongside workshops for students and educators.</p>
+                    <details>
+                        <summary>Workshop gallery</summary>
+                        <div class="gallery">
+                            <figure><img loading="lazy" src="assets/images/abt/5.jpg" alt=""><figcaption>AI automation · Metropolitan Electricity Authority</figcaption></figure>
+                            <figure><img loading="lazy" src="assets/images/BG/BG_first.jpg" alt=""><figcaption>Prompt engineering · Bangkok Glass</figcaption></figure>
+                            <figure><img loading="lazy" src="assets/images/westride/westride3_first.jpg" alt=""><figcaption>AI workshop · We-Stride</figcaption></figure>
+                            <figure><img loading="lazy" src="assets/images/westride/westride2_first.png" alt=""><figcaption>Workshop discussion · We-Stride</figcaption></figure>
+                            <figure><img loading="lazy" src="assets/images/westride/WeStride1_first.jpg" alt=""><figcaption>Data analytics workshop · We-Stride</figcaption></figure>
+                            <figure><img loading="lazy" src="assets/images/ICT2024/ICT2024-1.jpg" alt=""><figcaption>Guest lecture · Faculty of ICT, Mahidol University</figcaption></figure>
+                            <figure><img loading="lazy" src="assets/images/mathJPV24/mathJPV24_6.jpg" alt=""><figcaption>Mathematics competition training</figcaption></figure>
+                            <figure><img loading="lazy" src="assets/images/water/water_first.jpg" alt=""><figcaption>Data analytics · Office of the National Water Resources</figcaption></figure>
                         </div>
-                    </div>
-                </div>
-            </section>
-            <!-- =================================********================================= -->
-            <section id="about">
-                <div class="container">
-                    <div class="row">
-                        <div class="wrapper">
-                            <div class="left-wrapper">
-                                <div class="content">
-                                    <div class="title">
-                                        <h2>
-                                            <span>TEACHING</span><br>TO HELP STUDENTS LEARN<br>
-                                            <span>LEARNING</span><br>TO BECOME A BETTER TEACHER
-                                        </h2>
-                                        <p>
-                                            <b>Mathematics, computer science and programming</b><br>
-                                            I teach these subjects through examples from data science and machine learning.
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="right-wrapper">
-                                <div class="content _yt_er_ol">
-                                    <div class="_re_uy_iu">
-                                        <div class="_ol_ew_xs">
-                                            I’m Toey, a mathematician by training and a data scientist at Western Digital. I enjoy helping students connect a mathematical idea to a program they can run and understand.
-                                        </div>
-                                        <br>
-                                        <h5>Learning materials</h5>
-                                        <ol>
-                                            <li><a href="teaching.html">Course materials at Southeast Asia University</a></li>
-                                            <li><a href="discrete-ebook.html">Discrete Mathematics book</a></li>
-                                            <li><a href="teaching/genAISAU.html">AI prompting workshop</a></li>
-                                            <li><a href="TutorContact.html">Tutoring · เรียนพิเศษ</a></li>
-                                        </ol>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="inter">
-                                <h6>ABOUT ME</h6>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-            <!-- =================================********================================= -->
+                    </details>
+                </article>
+            </div>
+        </section>
 
-            <section id="resume">
-                <div class="container">
-                    <div class="row">
+        <section id="skills">
+            <div class="heading"><div class="label">05 / Skills</div><h2>Tools I use</h2></div>
+            <div>
+                <article><h3>Mathematics and programming</h3><p>I use Python for data analysis and optimization, and Python, Java and C to teach programming and algorithms.</p></article>
+                <article><h3>Data science</h3><p>pandas, scikit-learn, LightGBM, XGBoost, PyTorch and Pyomo</p></article>
+                <article><h3>Data engineering and applications</h3><p>SQL, PySpark, Microsoft Fabric, Power BI, Django and Streamlit</p></article>
+            </div>
+        </section>
+    </main>
 
-                        <div class="my-wrapper">
-                            <div class="left-wrapper">
-                                <div class="content">
-                                    <div class="head">
-                                        <h2>Education</h2>
-                                    </div>
-                                    <div class="list-inner">
-                                        <ol>
-                                            <li>
-                                                <h4 class="exp-toggle" style="font-size:0.9em; cursor:pointer; display:flex; align-items:center; gap:8px;">
-                                                    <span class="exp-arrow" style="font-size:1.1em; transition:transform 0.2s; color:#fff;">&#9654;</span>
-                                                    Ph.D. Candidate in Computer Science
-                                                </h4>
-                                                <div class="exp-detail" style="display:none;">
-                                                    <h6>Faculty of ICT, Mahidol University</h6>
-                                                    <span>Aug 2021 to Present</span>
-                                                    <p>
-                                                        <span>Coursework:</span> Computational Theory, Design and Analysis of Algorithms, Natural Language Processing, Deep Learning, Machine Learning
-                                                    </p>
-                                                </div>
-                                            </li>
-                                            <li>
-                                                <h4 class="exp-toggle" style="font-size:0.9em; cursor:pointer; display:flex; align-items:center; gap:8px;">
-                                                    <span class="exp-arrow" style="font-size:1.1em; transition:transform 0.2s; color:#fff;">&#9654;</span>
-                                                    M.Sc. Mathematics
-                                                </h4>
-                                                <div class="exp-detail" style="display:none;">
-                                                    <h6>Department of Mathematics and Computer Science, Faculty of Science, Chulalongkorn University</h6>
-                                                    <span>Aug 2017 to Jan 2021</span>
-                                                </div>
-                                            </li>
-                                            <li>
-                                                <h4 class="exp-toggle" style="font-size:0.9em; cursor:pointer; display:flex; align-items:center; gap:8px;">
-                                                    <span class="exp-arrow" style="font-size:1.1em; transition:transform 0.2s; color:#fff;">&#9654;</span>
-                                                    B.Sc. Mathematics
-                                                </h4>
-                                                <div class="exp-detail" style="display:none;">
-                                                    <h6>Department of Mathematics and Computer Science, Faculty of Science, Chulalongkorn University</h6>
-                                                    <span>May 2012 to Jun 2016</span>
-                                                </div>
-                                            </li>
-                                        </ol>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="inter">
-                                <h6>RESUME</h6>
-                            </div>
-                            <div class="right-wrapper">
-                                <div class="content">
-                                    <div class="head">
-                                        <h2>Experience</h2>
-                                    </div>
-                                    <div class="list-inner">
-                                        <ol>
-                                            <li>
-                                                <h4 class="exp-toggle"><span class="exp-arrow">&#9654;</span>Scientist 2, Data Science</h4>
-                                                <div class="exp-detail" style="display:none;">
-                                                    <h6>Western Digital</h6>
-                                                    <span>Sep 2026 – Present</span>
-                                                </div>
-                                            </li>
-                                            <li>
-                                                <h4 class="exp-toggle"><span class="exp-arrow">&#9654;</span>Data Scientist / AI Developer</h4>
-                                                <div class="exp-detail" style="display:none;">
-                                                    <h6>AXONS</h6>
-                                                    <span>2026</span>
-                                                </div>
-                                            </li>
-                                            <li>
-                                                <h4 class="exp-toggle" style="font-size:0.9em; cursor:pointer; display:flex; align-items:center; gap:8px;">
-                                                    <span class="exp-arrow" style="font-size:1.1em; transition:transform 0.2s; color:#fff;">&#9654;</span>
-                                                    Lecturer in Computer Science and Engineering
-                                                </h4>
-                                                <div class="exp-detail" style="display:none;">
-                                                    <h6>Faculty of Business Administration, Southeast Asia University</h6>
-                                                    <span>Started June 2025</span>
-                                                    <p>
-                                                        Taught discrete mathematics, data structures, algorithms and programming.
-                                                    </p>
-                                                </div>
-                                            </li>
-                                            <li>
-                                                <h4 class="exp-toggle" style="font-size:0.9em; cursor:pointer; display:flex; align-items:center; gap:8px;">
-                                                    <span class="exp-arrow" style="font-size:1.1em; transition:transform 0.2s; color:#fff;">&#9654;</span>
-                                                    Machine Learning consultant
-                                                </h4>
-                                                <div class="exp-detail" style="display:none;">
-                                                    <h6>Fusion Solution</h6>
-                                                    <span>July 2025 - November 2025</span>
-                                                    <p>
-                                                        • Consult on Machine Learning projects<br>
-                                                    </p>
-                                                </div>
-                                            </li>
-                                            <li>
-                                                <h4 class="exp-toggle" style="font-size:0.9em; cursor:pointer; display:flex; align-items:center; gap:8px;">
-                                                    <span class="exp-arrow" style="font-size:1.1em; transition:transform 0.2s; color:#fff;">&#9654;</span>
-                                                    Data Science and Analytics Mentor
-                                                </h4>
-                                                <div class="exp-detail" style="display:none;">
-                                                    <h6>We-Stride Institute of Technology</h6>
-                                                    <span>Started October 2024</span>
-                                                    <p>
-                                                        Mentored bootcamp and master’s students.<br>
-                                                        Taught mathematics and Python for data science.
-                                                    </p>
-                                                </div>
-                                            </li>
-                                            <li>
-                                                <h4 class="exp-toggle" style="font-size:0.9em; cursor:pointer; display:flex; align-items:center; gap:8px;">
-                                                    <span class="exp-arrow" style="font-size:1.1em; transition:transform 0.2s; color:#fff;">&#9654;</span>
-                                                    Data and AI Engineer
-                                                </h4>
-                                                <div class="exp-detail" style="display:none;">
-                                                    <h6>Fusion Solution, co. Ltd.</h6>
-                                                    <span>Sep 2024 - May 2025</span>
-                                                    <p>
-                                                        • Data engineering for on-cloud Microsoft Fabric using PySpark.<br>
-                                                        • Designed and developed end-to-end machine learning models for predictive retail data analysis.<br>
-                                                        • Conducted training sessions on machine learning development using Azure ML Studio for clients.
-                                                    </p>
-                                                </div>
-                                            </li>
-                                            <li>
-                                                <h4 class="exp-toggle" style="font-size:0.9em; cursor:pointer; display:flex; align-items:center; gap:8px;">
-                                                    <span class="exp-arrow" style="font-size:1.1em; transition:transform 0.2s; color:#fff;">&#9654;</span>
-                                                    Intern
-                                                </h4>
-                                                <div class="exp-detail" style="display:none;">
-                                                    <h6>Japan Advanced Institute of Science and Technology (JAIST)</h6>
-                                                    <span>Jun 2024 - Aug 2024</span>
-                                                    <p>
-                                                        Studied and gave a talk about current data science and AI tools: Streamlit and Langchain
-                                                    </p>
-                                                </div>
-                                            </li>
-                                            <li>
-                                                <h4 class="exp-toggle" style="font-size:0.9em; cursor:pointer; display:flex; align-items:center; gap:8px;">
-                                                    <span class="exp-arrow" style="font-size:1.1em; transition:transform 0.2s; color:#fff;">&#9654;</span>
-                                                    Invited Mathematics and Computer Teacher
-                                                </h4>
-                                                <div class="exp-detail" style="display:none;">
-                                                    <h6>Chanpradittaram-Wittayakom School</h6>
-                                                    <span>Oct 2023 – Mar 2024</span>
-                                                    <p>
-                                                        Taught Scratch programming to M.1 students for game design<br>
-                                                        Taught Python programming to M.4 students for language processing<br>
-                                                        Taught special course on competitive mathematics to prepare M.1 - M.3 students for international mathematics examination
-                                                    </p>
-                                                </div>
-                                            </li>
-                                            <li>
-                                                <h4 class="exp-toggle" style="font-size:0.9em; cursor:pointer; display:flex; align-items:center; gap:8px;">
-                                                    <span class="exp-arrow" style="font-size:1.1em; transition:transform 0.2s; color:#fff;">&#9654;</span>
-                                                    Assistant Data Scientist
-                                                </h4>
-                                                <div class="exp-detail" style="display:none;">
-                                                    <h6>I3-Lab, Faculty of ICT, Mahidol University</h6>
-                                                    <span>Aug 2022 – Dec 2023</span>
-                                                </div>
-                                            </li>
-                                            <li>
-                                                <h4 class="exp-toggle" style="font-size:0.9em; cursor:pointer; display:flex; align-items:center; gap:8px;">
-                                                    <span class="exp-arrow" style="font-size:1.1em; transition:transform 0.2s; color:#fff;">&#9654;</span>
-                                                    Data Analyst
-                                                </h4>
-                                                <div class="exp-detail" style="display:none;">
-                                                    <h6>KPMG Phoomchai Audit, Ltd.</h6>
-                                                    <span>Oct 2020 – Mar 2021</span>
-                                                    <p>
-                                                        Prepared dashboards using Power BI from clients’ data<br>
-                                                        Applied analytics to find business insights and audit insight from big data<br>
-                                                        Implemented optimization programming by Python to reducing routine time in the audit report from 5 - 10 minutes per job to 1 - 2 second per job
-                                                    </p>
-                                                </div>
-                                            </li>
-                                        </ol>
-                                    </div>
-                                    <style>
-                                    .exp-toggle {
-                                        background: #d32f2f;
-                                        color: #fff;
-                                        border-radius: 6px;
-                                        padding: 4px 14px;
-                                        margin-bottom: 4px;
-                                        user-select: none;
-                                        transition: background 0.2s, color 0.2s;
-                                        box-shadow: 0 1px 2px rgba(0,0,0,0.04);
-                                    }
-                                    .exp-detail {
-                                        /* background: #f5f5f5; */
-                                        border-radius: 6px;
-                                        padding: 12px;
-                                        margin-bottom: 0px;
-                                        /* box-shadow: 0 1px 2px rgb(255, 255, 255); */
-                                    }
-                                    .exp-toggle:hover {
-                                        background: #b71c1c;
-                                        color: #fff;
-                                    }
-                                    .exp-arrow {
-                                        margin-right: 4px;
-                                        color: #fff !important;
-                                    }
-                                    </style>
-                                    <script>
-                                    document.addEventListener('DOMContentLoaded', function() {
-                                        document.querySelectorAll('.exp-toggle').forEach(function(h4) {
-                                            h4.addEventListener('click', function() {
-                                                var detail = this.nextElementSibling;
-                                                var arrow = this.querySelector('.exp-arrow');
-                                                if (detail.style.display === "none" || detail.style.display === "") {
-                                                    detail.style.display = "block";
-                                                    arrow.style.transform = "rotate(90deg)";
-                                                } else {
-                                                    detail.style.display = "none";
-                                                    arrow.style.transform = "rotate(0deg)";
-                                                }
-                                            });
-                                        });
-                                    });
-                                    </script>
-                        </div>
-                    </div>
-                </div>
-            </section>
-            <!-- =================================********================================= -->
-             <section id="portfolio">
-                <div class="container">
-                    <div class="row">
-                        <div class="my-wrapper">
-                            <div class="wrapper-box">
-                                <div class="content">
-                                    <ul class="nav nav-tabs border-0" id="myTab" role="tablist">
-                                        <li class="nav-item">
-                                            <a class="nav-link active" id="project-template" data-toggle="tab" href="#project" role="tab" aria-controls="project" aria-selected="true">Projects</a>
-                                        </li>
-                                        <li class="nav-item">
-                                            <a class="nav-link" id="training-template" data-toggle="tab" href="#training" role="tab" aria-controls="training" aria-selected="false">Training</a>
-                                        </li>
-                                    </ul>
-
-                                    <div class="tab-content" id="myTabContent">
-                                        <div class="tab-pane fade " id="training" role="tabpanel" aria-labelledby="training-template">
-                                            <div class="content-list">
-                                                <ol>
-                                                    <li>
-                                                        <div class="_ok-vd_zs">
-                                                            <figure>
-                                                                <img alt="" loading="lazy" src="assets/images/abt/5.jpg">
-                                                                <div class="inner-content">
-                                                                    <a href="#" style="text-align: center;" target="_blank">
-                                                                        AI Automation<br>
-                                                                        การไฟฟ้านครหลวง<br>
-                                                                        (September 2025)
-                                                                    </a>
-                                                                </div>
-                                                            </figure>
-                                                        </div>
-                                                    </li>
-
-                                                    <li>
-                                                        <div class="_ok-vd_zs">
-                                                            <figure>
-                                                                <img alt="" loading="lazy" src="assets/images/BG/BG_first.jpg">
-                                                                <div class="inner-content">
-                                                                    <a href="#" style="text-align: center;" target="_blank">
-                                                                        Basic AI Prompt Engineering<br>
-                                                                        Bangkok Glass Co., Ltd.<br>
-                                                                        (July 2025)
-                                                                    </a>
-                                                                </div>
-                                                            </figure>
-                                                        </div>
-                                                    </li>
-
-                                                    <li>
-                                                        <div class="_ok-vd_zs">
-                                                            <figure>
-                                                                <img alt="" loading="lazy" src="assets/images/westride/westride3_first.jpg">
-                                                                <div class="inner-content">
-                                                                    <a href="#" style="text-align: center;" target="_blank">
-                                                                        Surviving and Thriving in the Age of AI<br>
-                                                                        WeStride<br>
-                                                                        (May 2025)
-                                                                    </a>
-                                                                </div>
-                                                            </figure>
-                                                        </div>
-                                                    </li>
-
-                                                    <li>
-                                                        <div class="_ok-vd_zs">
-                                                            <figure>
-                                                                <img alt="" loading="lazy" src="assets/images/westride/westride2_first.png">
-                                                                <div class="inner-content">
-                                                                    <a href="#" style="text-align: center;" target="_blank">
-                                                                        Surviving and Thriving in the Age of AI<br>
-                                                                        WeStride<br>
-                                                                        (May 2025)
-                                                                    </a>
-                                                                </div>
-                                                            </figure>
-                                                        </div>
-                                                    </li>
-
-                                                    <li>
-                                                        <div class="_ok-vd_zs">
-                                                            <figure>
-                                                                <img alt="" loading="lazy" src="assets/images/westride/WeStride1_first.jpg">
-                                                                <div class="inner-content">
-                                                                    <a href="#" style="text-align: center;" target="_blank">
-                                                                        Ready, Set, Data!:<br>
-                                                                        เตรียมตัวให้พร้อมสู่สายงาน Data Analyst<br>
-                                                                        กับเวิร์กช็อปสุดเข้มข้น!<br>
-                                                                        (February 2025)
-                                                                    </a>
-                                                                </div>
-                                                            </figure>
-                                                        </div>
-                                                    </li>
-
-                                                    <li>
-                                                        <div class="_ok-vd_zs">
-                                                            <figure>
-                                                                <img alt="" loading="lazy" src="assets/images/ICT2024/ICT2024-1.jpg">
-                                                                <div class="inner-content">
-                                                                    <a href="#" style="text-align: center;" target="_blank">
-                                                                        AI: Invited Speaker<br>
-                                                                        คณะ ICT มหิดล<br>
-                                                                        (September 2024)
-                                                                    </a>
-                                                                </div>
-                                                            </figure>
-                                                        </div>
-                                                    </li>
-
-                                                    <li>
-                                                        <div class="_ok-vd_zs">
-                                                            <figure>
-                                                                <img alt="" loading="lazy" src="assets/images/mathJPV24/mathJPV24_6.jpg">
-                                                                <div class="inner-content">
-                                                                    <a href="#">คณิตศาสตร์นานาชาติ สพฐ<br>ระดับมัธยมต้น</a>
-                                                                </div>
-                                                            </figure>
-                                                        </div>
-                                                    </li>
-
-                                                    <li>
-                                                        <div class="_ok-vd_zs">
-                                                            <figure>
-                                                                <img alt="" loading="lazy" src="assets/images/water/water_first.jpg">
-                                                                <div class="inner-content">
-                                                                    <a href="#" style="text-align: center;" target="_blank">
-                                                                        AI: Data Analytics<br>
-                                                                        สำนักงานทรัพยากรน้ำแห่งชาติ<br>
-                                                                        (April 2023)
-                                                                    </a>
-                                                                </div>
-                                                            </figure>
-                                                        </div>
-                                                    </li>
-                                                </ol>
-
-                                                <p style="color: #fff;">(Client Training: no pictures due to confidential agreements)</p>
-                                                <div class="content-list">
-                                                    <div class="project-cards">
-
-                                                        <div class="project-card">
-                                                            <div class="card-header">
-                                                                <h4>Machine Learning in Azure Machine Learning Studio</h4>
-                                                                <span class="project-type">Corporate Training</span>
-                                                            </div>
-                                                            <div class="card-body">
-                                                                <p>
-                                                                    Train interns of DoHome to understand and apply machine learning techniques by using Azure Machine Learning Studio.
-                                                                </p>
-                                                                <div class="project-bottom">
-                                                                    <div class="project-tech">
-                                                                        <span class="tech-tag">Machine Learning</span>
-                                                                        <span class="tech-tag">Azure ML Studio</span>
-                                                                    </div>
-                                                                    <!-- <a href="#" class="project-link disabled" onclick="return false;" style="color: #999; cursor: not-allowed; text-decoration: none; pointer-events: none;">Learn More</a> -->
-                                                                </div>
-                                                            </div>
-                                                        </div>
-
-                                                        <div class="project-card">
-                                                            <div class="card-header">
-                                                                <h4>Machine Learning for Data Analytics of Cement and Mortar Demand Prediction</h4>
-                                                                <span class="project-type">Corporate Training</span>
-                                                            </div>
-                                                            <div class="card-body">
-                                                                <p>
-                                                                    Train corporate staffs of Siam City Cement Public Company Limited (INSEE) to understand and apply machine learning techniques for demand prediction of cement and mortar products via no-code tool in Azure Machine Learning Studio.
-                                                                </p>
-                                                                <div class="project-bottom">
-                                                                    <div class="project-tech">
-                                                                        <span class="tech-tag">Machine Learning</span>
-                                                                        <span class="tech-tag">Azure ML Studio</span>
-                                                                    </div>
-                                                                    <!-- <a href="#" class="project-link disabled" onclick="return false;" style="color: #999; cursor: not-allowed; text-decoration: none; pointer-events: none;">Learn More</a> -->
-                                                                </div>
-                                                            </div>
-                                                        </div>
-
-                                                        <div class="project-card">
-                                                            <div class="card-header">
-                                                                <h4>Basic Low-Code and No-Code Machine Learning in Azure Machine Learning Studio</h4>
-                                                                <span class="project-type">Corporate Training</span>
-                                                            </div>
-                                                            <div class="card-body">
-                                                                <p>
-                                                                    Train corporate staffs of DoHome to understand and apply machine learning techniques by using Azure Machine Learning Studio.
-                                                                </p>
-                                                                <div class="project-bottom">
-                                                                    <div class="project-tech">
-                                                                        <span class="tech-tag">Machine Learning</span>
-                                                                        <span class="tech-tag">Azure ML Studio</span>
-                                                                    </div>
-                                                                    <!-- <a href="#" class="project-link disabled" onclick="return false;" style="color: #999; cursor: not-allowed; text-decoration: none; pointer-events: none;">Learn More</a> -->
-                                                                </div>
-                                                            </div>
-                                                        </div>
-
-                                                    </div>
-
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="tab-pane fade show active" id="project" role="tabpanel" aria-labelledby="project-template">
-                                            <div class="content-list">
-                                                <div class="project-cards">
-                                                    <div class="project-card">
-                                                        <div class="card-header">
-                                                            <h4>Order Recommendation and Full Truck Load Optimization</h4>
-                                                            <span class="project-type">Industry Project</span>
-                                                        </div>
-                                                        <div class="card-body">
-                                                            <p>
-                                                                Developed a machine learning model for recommendation of orders including item to suggest and amount for particular agents. As well, optimization model for full truck load delivery to maximize the capability of transportation.
-                                                            </p>
-                                                            <div class="project-bottom">
-                                                                <div class="project-tech">
-                                                                    <span class="tech-tag">Python</span>
-                                                                    <span class="tech-tag">Machine Learning</span>
-                                                                    <span class="tech-tag">Azure ML Studio</span>
-                                                                    <span class="tech-tag">Optimization</span>
-                                                                </div>
-                                                                <a href="#" class="project-link disabled" onclick="return false;" style="color: #999; cursor: not-allowed; text-decoration: none; pointer-events: none;">Learn More</a>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-
-                                                    <div class="project-card">
-                                                        <div class="card-header">
-                                                            <h4>Web Application for Submitting Machine Learning Jobs</h4>
-                                                            <span class="project-type">Industry Project</span>
-                                                        </div>
-                                                        <div class="card-body">
-                                                            <p>
-                                                                Developed a user-friendly Streamlit-based application integrated with Celery for job management.
-                                                            </p>
-                                                            <div class="project-bottom">
-                                                                <div class="project-tech">
-                                                                    <span class="tech-tag">Python</span>
-                                                                    <span class="tech-tag">Streamlit</span>
-                                                                    <span class="tech-tag">Celery</span>
-                                                                </div>
-                                                                <a href="assets/streamlit web app UI.pdf" class="project-link">Learn More</a>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-
-                                                    <div class="project-card">
-                                                        <div class="card-header">
-                                                            <h4>Data Platform: PySpark data engineering on Microsoft Fabric</h4>
-                                                            <span class="project-type">Industry Project</span>
-                                                        </div>
-                                                        <div class="card-body">
-                                                            <p>
-                                                                Develop ETL process migrated from on premise database of Retail chain of a petroleum and energy business in Microsoft Fabric
-                                                            </p>
-                                                            <div class="project-bottom">
-                                                                <div class="project-tech">
-                                                                    <span class="tech-tag">Python</span>
-                                                                    <span class="tech-tag">PySpark</span>
-                                                                    <span class="tech-tag">Microsoft Fabric</span>
-                                                                    <span class="tech-tag">SQL</span>
-                                                                    <span class="tech-tag">Power BI</span>
-                                                                </div>
-                                                                <a href="#" class="project-link disabled" onclick="return false;" style="color: #999; cursor: not-allowed; text-decoration: none; pointer-events: none;">Learn More</a>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-
-                                                    <div class="project-card">
-                                                        <div class="card-header">
-                                                            <h4>Stepwise Interest Rate Portfolio Optimization</h4>
-                                                            <span class="project-type">My Project</span>
-                                                        </div>
-                                                        <div class="card-body">
-                                                            <p>
-                                                                This project is motivated by a post from facebook page <a href="https://www.facebook.com/photo/?fbid=122135195792270713&set=pcb.122135196728270713">here</a>. Designed a portfolio optimization model to maximize annual interest profits through stepwise rates.
-                                                            </p>
-                                                            <div class="project-bottom">
-                                                                <div class="project-tech">
-                                                                    <span class="tech-tag">Python</span>
-                                                                    <span class="tech-tag">Pyomo</span>
-                                                                    <span class="tech-tag">Streamlit</span>
-                                                                </div>
-                                                                <a href="https://github.com/yamchote-ppt/maximizeInterestProfit" class="project-link">Details</a>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-
-                                                    <div class="project-card">
-                                                        <div class="card-header">
-                                                            <h4>Automated Rounding for Financial Balance Sheets in Audit Process</h4>
-                                                            <span class="project-type">Business Solution</span>
-                                                        </div>
-                                                        <div class="card-body">
-                                                            <p>Implemented Python optimization algorithms to reduce routine audit report processing time from 5-10 minutes per job to 1-2 seconds.</p>
-                                                            <div class="project-bottom">
-                                                                <div class="project-tech">
-                                                                    <span class="tech-tag">Python</span>
-                                                                    <span class="tech-tag">Optimization</span>
-                                                                    <span class="tech-tag">Integer Linear Programming</span>
-                                                                </div>
-                                                                <a href="#" class="project-link disabled" onclick="return false;" style="color: #999; cursor: not-allowed; text-decoration: none; pointer-events: none;">Learn More</a>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <!-- ------------***----------- -->
-
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="inter">
-                                <h6>Portfolio</h6>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-            <!-- =================================********================================= -->
-            <section id="skills">
-                <div class="container">
-                    <div class="row">
-                        <div class="wrapper">
-                            <div class="left-three-wrapper">
-                                <div class="content">
-                                    <div class="title">
-                                        <h4>What I do</h4>
-                                        <h3>
-                                            <span>Data Analyst</span><br>
-                                            <p>in audit</p>
-                                        </h3>
-                                        <h3>
-                                            <span>Automation Developer</span><br>
-                                            <p>in audit</p>
-                                        </h3>
-                                        <h3>
-                                            <span>Data Scientist</span><br>
-                                            <p>in manufacturing industry</p>
-                                        </h3>
-                                        <h3>
-                                            <span>Educator</span><br>
-                                            <p>mathematics and computer science</p>
-                                        </h3>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="center-three-wrapper">
-                                <div class="content _yt_er_ol">
-                                    <div class="_re_uy_iu">
-                                        <span>Programming Language</span>
-                                        <ul>
-                                            <li> <B>Python</B> (Expert): <br><p>data science, machine learning and deep learning, mathematics and statistics</p> </li>
-                                            <li> <B>Java</B> (upper-intermediate): <br><p>teaching of data structures and algorithm </p></li>
-                                            <li> <B>C</B> (intermediate): <br><p>operating system, competitive programming </p></li>
-                                            <li> <B>C++</B> (pre-intermediate): <br><p>competitive programming </p></li>
-                                            <li> <B>MATLAB</B> (pre-intermediate): <br><p>mathematics, machine learning, signal processing </p></li>
-                                            <li> <B>JavaScript</B> (pre-intermediate): <br><p>artificial intelligence, web application</p> </li>
-                                            <li> <B>SQL</B> (pre-intermediate): <br><p>data management, web application</p> </li>
-                                            <li> <B>R</B> (beginner): <br><p>statistical analysis, machine learning</p> </li>
-                                            <li> <B>Haskell</B> (beginner): <br><p>functional programming teaching</p> </li>
-                                            <li><b>Programming language theory</b><br><p>Learning new languages through common concepts</p></li>
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="right-three-wrapper">
-                                <div class="content _yt_er_ol">
-                                    <div class="_re_uy_iu">
-                                        <span>Software</span>
-                                        <ul>
-                                            <li><b>Machine Learning</b><br><p>scikit-learn, LightGBM, XGBoost</p></li>
-                                            <li><b>Deep Learning</b><br><p>PyTorch, TensorFlow and Keras</p></li>
-                                            <li> <B>Natural Language Processing</B> <br><p>spaCy, LangChain</p></li>
-                                            <li> <B>Container environment</B> <br><p>Docker</p></li>
-                                            <li> <B>Web Application Development</B> <br><p>Google Apps Script, Python Django</p></li>
-                                            <li> <B>Data Analytics</B> <br><p>Pandas, Apache Hadoop, Power BI, Excel ElasticSearch</p></li>
-                                            <li> <B>Database Management</B> <br><p>MySQL, MS Access</p></li>
-                                            <li> <B>Low-code/No-code framework</B> <br><p>Orange (machine learning), Scratch (programming for kids)</p></li>
-                                            <li> <B>Optimization</B> <br><p>Pyomo</p></li>
-                                            <li> <B>Development</B> <br><p>Vscode, Linux</p></li>
-                                    </ul>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="inter">
-                                <h6>WHAT I CAN DO</h6>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-            <!-- =================================********================================= -->
-            <section id="contact">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-12">
-                            <div class="heading">
-                                <h2>Get in Touch</h2>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-12">
-
-                            <div class="row">
-                                <p style="color: rgb(255, 255, 255);">The best way to contact me is Email: </p> <a href="mailto:yamchote_p@outlook.com"> yamchote_p@outlook.com</a>
-                            </div>
-                            <div class="row">
-                                <p style="color: rgb(255, 255, 255);">Telephone: </p> <span style="color: rgb(255, 0, 0);"> +66870492475</span>
-                            </div>
-
-                            <div class="inter">
-                                <h6>Contact</h6>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-            <!-- =================================********================================= -->
-
-        <!-- =================================********================================= -->
-    <!-- Ensure JavaScript loads properly on GitHub Pages -->
-    <script src="./assets/js/jquery-3.2.1.min.js"></script>
-    <script src="./assets/js/bootstrap.min.js"></script>
+    <footer id="contact" class="wrap">
+        <div><div class="label">06 / Contact</div><h2>Get in touch</h2></div>
+        <div>
+            <a class="email" href="mailto:yamchote_p@outlook.com">yamchote_p@outlook.com<span aria-hidden="true" class="arrow"></span></a>
+            <p class="links"><a href="https://github.com/yamchote-ppt">GitHub<span aria-hidden="true" class="arrow"></span></a><a href="https://linkedin.com/in/phaphontee-yamchote">LinkedIn<span aria-hidden="true" class="arrow"></span></a><a href="#home">Back to top ↑</a></p>
+        </div>
+    </footer>
     <script>
-        const panel = document.getElementById('show_menuitems');
-        const menu = document.querySelector('.mnav-hamburger');
-        function show_menu() {
-            panel.classList.add('active');
-            menu.setAttribute('aria-expanded', 'true');
-            panel.querySelector('button').focus();
+        const menu = document.querySelector('#menu');
+        const links = document.querySelector('#links');
+        function setMenu(open) {
+            menu.setAttribute('aria-expanded', String(open));
+            links.classList.toggle('open', open);
         }
-        function hide_menu() {
-            panel.classList.remove('active');
-            menu.setAttribute('aria-expanded', 'false');
-            menu.focus({preventScroll: true});
-        }
-        document.addEventListener('keydown', event => {
-            if (event.key === 'Escape' && panel.classList.contains('active')) hide_menu();
+        menu.addEventListener('click', () => setMenu(!links.classList.contains('open')));
+        document.addEventListener('click', e => {
+            if (!menu.contains(e.target)) setMenu(false);
         });
-        document.querySelectorAll('.exp-toggle').forEach(toggle => {
-            toggle.setAttribute('role', 'button');
-            toggle.tabIndex = 0;
-            toggle.setAttribute('aria-expanded', 'false');
-            toggle.addEventListener('click', () => {
-                toggle.setAttribute('aria-expanded', String(toggle.nextElementSibling.style.display === 'none'));
-            });
-            toggle.addEventListener('keydown', event => {
-                if (event.key === 'Enter' || event.key === ' ') {
-                    event.preventDefault();
-                    toggle.click();
-                }
-            });
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && links.classList.contains('open')) {
+                setMenu(false);
+                menu.focus();
+            }
         });
     </script>
-    </body>
+</body>
 </html>
