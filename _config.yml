@@ -1,0 +1,7 @@
+# Keep archived academic material and the superseded profile off GitHub Pages.
+exclude:
+  - seminar_2_2025
+  - assets/publication
+  - new_profile_page.html
+  - portfolio/APAM2022.html
+  - portfolio/JAIST2024.html
