@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
-    <title>Phaphontee Yamchote - AI Technician Resume</title>
-    
+    <title>Phaphontee Yamchote - Data Scientist | Résumé</title>
+
     <style>
         * {
             margin: 0;
@@ -533,92 +533,69 @@
             box-shadow: 0 8px 25px rgba(211, 47, 47, 0.6);
         }
 
-        /* AI Credit Badge */
-        .ai-credit {
-            position: fixed;
-            top: 20px;
-            left: 20px;
-            background: var(--card-bg);
-            border: 2px solid var(--primary-color);
-            border-radius: 8px;
-            padding: 12px 16px;
-            max-width: 280px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-            z-index: 999;
-            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-            animation: bounceIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-        }
-
-        @keyframes bounceIn {
-            0% {
-                opacity: 0;
-                transform: scale(0.3) translateY(-100px);
-            }
-            50% {
-                opacity: 1;
-                transform: scale(1.05) translateY(0);
-            }
-            70% {
-                transform: scale(0.9) translateY(0);
-            }
-            100% {
-                transform: scale(1) translateY(0);
-            }
-        }
-
-        .ai-credit:hover {
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
-            transform: translateY(-5px) scale(1.02);
-            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-
-        .ai-credit:active {
-            transform: translateY(-2px) scale(0.98);
-            transition: all 0.1s ease;
-        }
-
-        .ai-credit-text {
-            color: var(--text-secondary);
-            font-size: 0.75em;
-            line-height: 1.4;
-            margin: 0;
-        }
-
-        .ai-credit-highlight {
-            color: var(--primary-color);
-            font-weight: 600;
-        }
-
-        @media print {
-            .print-button,
-            .theme-toggle,
-            .ai-credit {
-                display: none;
-            }
-        }
-
+        .controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; max-width: 1000px; margin: 0 auto 16px }
+        .controls a { margin-right: auto }
+        .controls button { position: static; box-shadow: none }
+        .controls a, .publication-title a { color: inherit; text-underline-offset: 3px }
+        .publication-title a:hover { color: var(--primary-color) }
+        .header { background: #151d29; border-top: 5px solid #ff736a }
+        .header::before { display: none }
+        .header .name, .header .title, .header .thai-name { color: #fff }
+        body { padding-bottom: 24px; overflow-wrap: anywhere }
+        body[data-theme="dark"] { --accent-blue: #86c4ff; --primary-color: #ff827a; --card-bg: #19212e; --dark-bg: #10151e; background: var(--dark-bg) }
+        body[data-theme="light"] { --primary-color: #9a2f29; --secondary-color: #8b2621 }
+        .print-button, .theme-toggle { bottom: 18px; height: 42px; padding: 0 15px; border-radius: 6px; background: #9e3630; color: white; border: 0; font-size: 15px }
+        .theme-toggle { width: 42px; right: 18px; font-size: 22px }
+        .print-button { right: 70px }
+        .item-header { gap: 6px 16px; flex-wrap: wrap }
         @media (max-width: 768px) {
-            .ai-credit {
-                top: 10px;
-                left: 10px;
-                max-width: 200px;
-                padding: 10px 12px;
-            }
-
-            .ai-credit-text {
-                font-size: 0.7em;
-            }
+            .name { font-size: clamp(1.65em, 7vw, 2.2em) }
+            .contact-bar, .header, .content { padding: 20px 16px }
+            .item-date { white-space: normal }
+            .experience-item, .education-item, .publication-item { padding: 14px }
+        }
+        @media print {
+            @page { size: A4; margin: 13mm }
+            .controls, .theme-toggle, .print-button { display: none }
+            body, .container, .content { margin: 0; padding: 0; font-size: 10pt; line-height: 1.32; overflow: visible }
+            body *, body .header, body .header * { background: white !important; color: #172230 !important; box-shadow: none !important; text-shadow: none !important; animation: none !important }
+            .header, .contact-bar, .summary, .highlights { padding: 5px 0; border: none }
+            .name { font-size: 20pt; margin: 0 }
+            .thai-name, .title { font-size: 11pt; margin: 0 }
+            .contact-bar { gap: 10px; margin: 0; display: flex; flex-direction: row; flex-wrap: wrap }
+            .contact-item { font-size: 9pt; gap: 0 }
+            .contact-item span:first-child { display: none }
+            .section { margin: 0 0 12px }
+            .section-title { font-size: 14pt; padding-bottom: 2px; margin: 8px 0; break-after: avoid }
+            .skill-category, .experience-item, .education-item, .publication-item { break-inside: avoid; padding: 5px 8px; margin: 0 0 6px }
+            .summary, .item-description, .item-company, .item-date, .publication-authors, .item-description li { font-size: 10pt; line-height: 1.35; margin: 0 }
+            .item-header, .item-title, .publication-title, .skill-category-title { margin-bottom: 2px; font-size: 11pt }
+            .item-description ul, .item-description li { margin-block: 1px; padding-block: 0 }
+            .skills-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 5px }
+            .skill-tags { gap: 2px }
+            .skill-tag { font-size: 9pt; border: none; padding: 1px 3px }
+            li { break-inside: avoid }
         }
     </style>
 </head>
 <body>
+    <div class="controls"><a href="index.html">← Profile</a>
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle color theme" title="Toggle Theme">
+        <span id="themeIcon">☀</span>
+    </button>
+
+    <!-- Print Button -->
+    <button class="print-button" onclick="window.print()">Print / Save PDF</button>
+
+    </div>
     <div class="container">
         <!-- Header -->
         <div class="header">
             <div class="header-content">
                 <h1 class="name">Phaphontee Yamchote</h1>
                 <div class="thai-name">ปพนธีร์ แย้มโชติ (เต้ย)</div>
-                <div class="title">AI Technician | Machine Learning Researcher | Data Scientist</div>
+                <div class="title">Data Scientist · Machine Learning Researcher · Educator</div>
             </div>
         </div>
 
@@ -642,7 +619,7 @@
             </div>
             <div class="contact-item">
                 <span>🌐</span>
-                <a href="https://yamchote-ppt.github.io/" target="_blank">Portfolio</a>
+                <a href="index.html">Portfolio</a>
             </div>
         </div>
 
@@ -652,22 +629,7 @@
             <div class="section">
                 <h2 class="section-title">Professional Summary</h2>
                 <div class="summary">
-                    A dedicated AI technician and machine learning researcher with extensive experience in deep learning, graph neural networks, and data science. Specializing in designing and implementing advanced machine learning models with strong theoretical foundations. Possesses 4+ years of hands-on experience in data science projects across manufacturing, financial, and retail domains. Expert in PyTorch, with proven ability to optimize algorithms and deliver scalable AI solutions.
-                </div>
-            </div>
-
-            <!-- Key Highlights -->
-            <div class="section">
-                <h2 class="section-title">Key Highlights</h2>
-                <div class="highlights">
-                    <ul>
-                        <li>Multidisciplinary expert with strong background in mathematics, computer science, and data science</li>
-                        <li>4+ years of hands-on experience in machine learning projects across manufacturing and financial domains</li>
-                        <li>Proficient in designing and implementing ML/DL models with theoretical focus on Graph Neural Networks</li>
-                        <li>Expert in PyTorch for deep learning research and development</li>
-                        <li>Skilled in algorithm programming, optimization, and scalable AI system design</li>
-                        <li>Published researcher with multiple papers in machine learning and AI conferences</li>
-                    </ul>
+                    Data scientist at Western Digital and Ph.D. candidate in Computer Science at Mahidol University. I build predictive models for manufacturing and tools that help engineers evaluate them on new data. My doctoral work examines how graph structure affects what a neural network can learn from tabular data. I also teach mathematics, algorithms and programming.
                 </div>
             </div>
 
@@ -678,16 +640,49 @@
                 <div class="experience-item">
                     <div class="item-header">
                         <div>
-                            <div class="item-title">Lecturer in Computer Science and Engineering</div>
-                            <div class="item-company">Faculty of Business Administration, Southeast Asia University</div>
+                            <div class="item-title">Scientist 2, Data Science</div>
+                            <div class="item-company">Western Digital</div>
                         </div>
-                        <div class="item-date">June 2025 - Present</div>
+                        <div class="item-date">Sep 2026 – Present</div>
                     </div>
                     <div class="item-description">
                         <ul>
-                            <li>Teach Computer Science courses including Discrete Mathematics, Data Structures and Algorithms, and Programming Language for IT programs</li>
-                            <li>Develop curriculum and course materials for advanced computer science topics</li>
-                            <li>Mentor students in research projects and technical skill development</li>
+                            <li>Work with manufacturing engineers to translate process questions into prediction targets and evaluation criteria.</li>
+                            <li>Compare feature sets and models on chronological validation splits, examining the trade-off between missed failures and false alarms.</li>
+                            <li>Build analysis tools that let engineers explore data and inspect model results.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="experience-item">
+                    <div class="item-header">
+                        <div>
+                            <div class="item-title">Data Scientist / AI Developer</div>
+                            <div class="item-company">AXONS</div>
+                        </div>
+                        <div class="item-date">2026</div>
+                    </div>
+                    <div class="item-description">
+                        <ul>
+                            <li>Worked on machine learning applications with data engineering and AI teams.</li>
+                        </ul>
+                    </div>
+                </div>
+
+
+                <div class="experience-item">
+                    <div class="item-header">
+                        <div>
+                            <div class="item-title">Lecturer in Computer Science and Engineering</div>
+                            <div class="item-company">Faculty of Business Administration, Southeast Asia University</div>
+                        </div>
+                        <div class="item-date">Started Jun 2025</div>
+                    </div>
+                    <div class="item-description">
+                        <ul>
+                            <li>Taught discrete mathematics, data structures, algorithms and programming to IT students</li>
+                            <li>Developed course outlines and course materials for advanced computer science topics</li>
+                            <li>Mentored students in research projects and technical skill development</li>
                         </ul>
                     </div>
                 </div>
@@ -733,13 +728,13 @@
                             <div class="item-title">Data Science and Analytics Mentor</div>
                             <div class="item-company">We-Stride Institute of Technology</div>
                         </div>
-                        <div class="item-date">October 2024 - Present</div>
+                        <div class="item-date">Started Oct 2024</div>
                     </div>
                     <div class="item-description">
                         <ul>
-                            <li>Provide consultation to students in Bootcamp program and Master's Degree in Computer Science</li>
-                            <li>Teach mathematics and Python programming for data science applications</li>
-                            <li>Guide students through real-world data science projects and case studies</li>
+                            <li>Advised bootcamp and computer science master’s students</li>
+                            <li>Taught mathematics and Python programming for data science applications</li>
+                            <li>Guided students through real-world data science projects and case studies</li>
                         </ul>
                     </div>
                 </div>
@@ -747,16 +742,32 @@
                 <div class="experience-item">
                     <div class="item-header">
                         <div>
-                            <div class="item-title">Intern Researcher</div>
+                            <div class="item-title">Research Intern</div>
                             <div class="item-company">Japan Advanced Institute of Science and Technology (JAIST)</div>
                         </div>
                         <div class="item-date">June 2024 - August 2024</div>
                     </div>
                     <div class="item-description">
                         <ul>
-                            <li>Researched explainability of artificial intelligence systems</li>
+                            <li>Investigated when local explanations from LIME reflect model predictions</li>
                             <li>Studied and presented on current data science and AI tools: Streamlit and LangChain</li>
                             <li>Collaborated with international research team on AI interpretability projects</li>
+                        </ul>
+                    </div>
+                </div>
+
+
+                <div class="experience-item">
+                    <div class="item-header">
+                        <div>
+                            <div class="item-title">Invited Mathematics and Computing Teacher</div>
+                            <div class="item-company">Chanpradittaram-Wittayakom School</div>
+                        </div>
+                        <div class="item-date">Oct 2023 – Mar 2024</div>
+                    </div>
+                    <div class="item-description">
+                        <ul>
+                            <li>Taught Scratch, Python and competition mathematics to secondary school students.</li>
                         </ul>
                     </div>
                 </div>
@@ -803,13 +814,14 @@
                 <div class="education-item">
                     <div class="item-header">
                         <div>
-                            <div class="item-title">Ph.D. in Computer Science</div>
+                            <div class="item-title">Ph.D. Candidate in Computer Science</div>
                             <div class="item-company">Faculty of ICT, Mahidol University</div>
                         </div>
                         <div class="item-date">August 2021 - Present</div>
                     </div>
                     <div class="item-description">
-                        <strong>Research Focus:</strong> Machine learning and deep learning techniques in data science tasks<br>
+                        <strong>Research Focus:</strong> Feature graphs for learning pairwise interactions with graph neural networks and graph selection using minimum description length (MDL).<br>
+                        <strong>Current investigation</strong> — Prediction with missing tabular features and the role of missingness indicators.<br>
                         <strong>Coursework:</strong> Computational Theory, Design and Analysis of Algorithms, Natural Language Processing, Deep Learning, Graph Neural Networks
                     </div>
                 </div>
@@ -865,10 +877,12 @@
                             <div class="skill-tag">PyTorch</div>
                             <div class="skill-tag">TensorFlow</div>
                             <div class="skill-tag">Keras</div>
-                            <div class="skill-tag">Scikit-learn</div>
+                            <div class="skill-tag">scikit-learn</div>
                             <div class="skill-tag">PyTorch Geometric</div>
                             <div class="skill-tag">PyTorch Lightning</div>
-                            <div class="skill-tag">Apache MXNet</div>
+                            <div class="skill-tag">LightGBM</div>
+                            <div class="skill-tag">XGBoost</div>
+                            <div class="skill-tag">Optuna</div>
                         </div>
                     </div>
 
@@ -880,17 +894,17 @@
                             <div class="skill-tag">Pandas</div>
                             <div class="skill-tag">Apache Hadoop</div>
                             <div class="skill-tag">Power BI</div>
-                            <div class="skill-tag">ElasticSearch</div>
+                            <div class="skill-tag">Elasticsearch</div>
                         </div>
                     </div>
 
                     <div class="skill-category">
-                        <div class="skill-category-title">NLP & AI Tools</div>
+                        <div class="skill-category-title">NLP &amp; Application Tools</div>
                         <div class="skill-tags">
-                            <div class="skill-tag">SpaCy</div>
+                            <div class="skill-tag">spaCy</div>
                             <div class="skill-tag">LangChain</div>
                             <div class="skill-tag">Streamlit</div>
-                            <div class="skill-tag">Hugging Face</div>
+                            <div class="skill-tag">Django</div>
                         </div>
                     </div>
 
@@ -923,25 +937,25 @@
                 <h2 class="section-title">Selected Publications & Research</h2>
 
                 <div class="publication-item">
-                    <div class="publication-title">Click Through Rate Prediction on GNNs</div>
-                    <div class="publication-venue">Conference: MLMI 2025 (In Proceedings)</div>
+                    <div class="publication-title"><a href="assets/publication/Click%20Through%20Rate%20Prediction%20on%20GNNs%20MLMI%202025.pdf">Click Through Rate Prediction on GNNs</a></div>
+                    <div class="publication-venue">Presented at MLMI 2025</div>
                     <div class="publication-authors">Saw Nay Htet Win, <strong>Phaphontee Yamchote</strong>, Thanapon Noraset, Chainarong Amornbunchornvej</div>
                 </div>
 
                 <div class="publication-item">
-                    <div class="publication-title">From Features to Graphs: Exploring Graph Structures and Pairwise Interactions via GNNs</div>
-                    <div class="publication-venue">Preprint: arXiv (Submitted)</div>
+                    <div class="publication-title"><a href="https://arxiv.org/abs/2502.13471">From Features to Graphs: Exploring Graph Structures and Pairwise Interactions via GNNs</a></div>
+                    <div class="publication-venue">Preprint · arXiv:2502.13471 · 2025</div>
                     <div class="publication-authors"><strong>Phaphontee Yamchote</strong>, Saw Nay Htet Win, Chainarong Amornbunchornvej, Thanapon Noraset</div>
                 </div>
 
                 <div class="publication-item">
-                    <div class="publication-title">Conscious Bias in Thailand Job Posting</div>
+                    <div class="publication-title"><a href="https://ph01.tci-thaijo.org/index.php/saujournalst/article/view/258412">Conscious Bias in Thailand Job Posting</a></div>
                     <div class="publication-venue">Journal: SAU Journal of Science & Technology Vol. 10 No. 2 (2024)</div>
                     <div class="publication-authors"><strong>Phaphontee Yamchote</strong>, Pemika Cunaviriyasiri, Traivith Chupkum</div>
                 </div>
 
                 <div class="publication-item">
-                    <div class="publication-title">Generalized Lojasiewicz Inequality in Expansions of the Real Field</div>
+                    <div class="publication-title"><a href="https://www.researchgate.net/publication/349103793_Generalized_Lojasiewicz_Inequality_in_Expansions_of_the_Real_Field">Generalized Lojasiewicz Inequality in Expansions of the Real Field</a></div>
                     <div class="publication-venue">Conference: Annual Pure and Applied Mathematics Conference 2020</div>
                     <div class="publication-authors"><strong>Phaphontee Yamchote</strong>, Athipat Thamrongthanyalak</div>
                 </div>
@@ -949,12 +963,27 @@
 
             <!-- Key Projects -->
             <div class="section">
-                <h2 class="section-title">Notable Projects</h2>
+                <h2 class="section-title" id="projects">Selected Projects</h2>
+
+                <div class="experience-item">
+                    <div class="item-title">Predictive Modeling Workflow</div>
+                    <div class="item-description">
+                        Building an interface for comparing feature subsets and tuning candidate models with time-ordered validation. The workflow supports selecting models under a false-alarm constraint.
+                        <br><strong>Technologies</strong> · Python, Django, Optuna, LightGBM, XGBoost
+                    </div>
+                </div>
+
+                <div class="experience-item">
+                    <div class="item-title">Repair and Retest Simulation</div>
+                    <div class="item-description">
+                        Modeled the flow of failed units through repair and back to testing to explore how changes in the failure rate affect queues and bottlenecks.
+                    </div>
+                </div>
 
                 <div class="experience-item">
                     <div class="item-title">CTR Prediction using Graph Neural Networks</div>
                     <div class="item-description">
-                        Developed novel GNN architecture for click-through rate prediction incorporating advanced feature selection and bilinear interaction mechanisms. Achieved near state-of-the-art results surpassing traditional deep learning models.
+                        Studied a graph neural network architecture that combines feature selection and bilinear interactions for click-through rate prediction.
                         <br><strong>Technologies:</strong> PyTorch Geometric, Python, Graph Neural Networks
                     </div>
                 </div>
@@ -962,7 +991,7 @@
                 <div class="experience-item">
                     <div class="item-title">Order Recommendation and Full Truck Load Optimization</div>
                     <div class="item-description">
-                        Developed a machine learning model for recommendation of orders including item to suggest and amount for particular agents. As well, optimization model for full truck load delivery to maximize the capability of transportation.
+                        Developed a model to recommend products and order quantities for individual agents and an optimization model to allocate truck capacity.
                         <br><strong>Technologies:</strong> Python, Machine Learning, Azure ML Studio, Optimization
                     </div>
                 </div>
@@ -1023,7 +1052,7 @@
                         <li><strong>AI: Invited Speaker</strong> - Faculty of ICT, Mahidol University (September 2024)</li>
                         <li><strong>International Mathematics Competition Training</strong> - For M.1-M.3 students, Multiple sessions (2024)</li>
                         <li><strong>AI: Data Analytics</strong> - สำนักงานทรัพยากรน้ำแห่งชาติ (National Water Resources Office) (April 2023)</li>
-                        <li><strong>Mathematics and Python for Data Science</strong> - We-Stride Institute (2024-Present, Ongoing)</li>
+                        <li><strong>Mathematics and Python for Data Science</strong> - We-Stride Institute (started October 2024)</li>
                     </ul>
                 </div>
             </div>
@@ -1044,35 +1073,20 @@
         </div>
     </div>
 
-    <!-- AI Credit Badge -->
-    <div class="ai-credit">
-        <p class="ai-credit-text">
-            🤖 Generated by <span class="ai-credit-highlight">AI Claude Sonnet 4.5</span> from portfolio data
-        </p>
-    </div>
-
-    <!-- Theme Toggle Button -->
-    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle Theme">
-        <span id="themeIcon">☀️</span>
-    </button>
-
-    <!-- Print Button -->
-    <button class="print-button" onclick="window.print()">📄 Print / Save as PDF</button>
-
     <script>
         // Theme Toggle Functionality
         function toggleTheme() {
             const body = document.body;
             const themeIcon = document.getElementById('themeIcon');
             const currentTheme = body.getAttribute('data-theme');
-            
+
             if (currentTheme === 'light') {
                 body.setAttribute('data-theme', 'dark');
-                themeIcon.textContent = '☀️';
+                themeIcon.textContent = '☀';
                 localStorage.setItem('theme', 'dark');
             } else {
                 body.setAttribute('data-theme', 'light');
-                themeIcon.textContent = '🌙';
+                themeIcon.textContent = '☾';
                 localStorage.setItem('theme', 'light');
             }
         }
@@ -1081,33 +1095,10 @@
         document.addEventListener('DOMContentLoaded', function() {
             const savedTheme = localStorage.getItem('theme') || 'dark';
             const themeIcon = document.getElementById('themeIcon');
-            
+
             document.body.setAttribute('data-theme', savedTheme);
-            themeIcon.textContent = savedTheme === 'light' ? '🌙' : '☀️';
+            themeIcon.textContent = savedTheme === 'light' ? '☾' : '☀';
 
-            // Smooth scroll animation
-            const sections = document.querySelectorAll('.section');
-            
-            const observerOptions = {
-                threshold: 0.1,
-                rootMargin: '0px 0px -50px 0px'
-            };
-
-            const observer = new IntersectionObserver(function(entries) {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.style.opacity = '1';
-                        entry.target.style.transform = 'translateY(0)';
-                    }
-                });
-            }, observerOptions);
-
-            sections.forEach(section => {
-                section.style.opacity = '0';
-                section.style.transform = 'translateY(20px)';
-                section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-                observer.observe(section);
-            });
         });
     </script>
 </body>

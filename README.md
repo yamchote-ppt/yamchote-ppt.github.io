@@ -1,51 +1,24 @@
-# 👨‍🏫 Phaphontee Yamchote (เต้ย) | Tutor in Discrete Math, Algorithms, and Programming
+# Phaphontee Yamchote · ปพนธีร์ แย้มโชติ (เต้ย)
 
-Welcome to my GitHub portfolio! I'm **Phaphontee Yamchote** (nickname: **Toey**), a university-level tutor and Ph.D. student in Computer Science at Mahidol University, Thailand. With over **10 years of tutoring experience**, I specialize in **Discrete Mathematics**, **Algorithms**, **Data Structures**, and **Programming** (Python, Java, C). I teach both Thai and international students in higher education.
+[Personal website](https://yamchote-ppt.github.io/) · [Résumé](https://yamchote-ppt.github.io/resume.html) · [LinkedIn](https://linkedin.com/in/phaphontee-yamchote) · [Email](mailto:yamchote_p@outlook.com)
 
-## 📘 Teaching Areas
+I’m a data scientist at Western Digital and a Ph.D. candidate in Computer Science at Mahidol University. I studied mathematics at Chulalongkorn University. My work connects manufacturing data science, machine learning research and teaching.
 
-- **Discrete Mathematics** / Discrete Structures
-- **Algorithm Design and Analysis**
-- **Data Structures**
-- **Programming** in Python, Java, C
-- **Machine Learning / AI / Data Science**
-- University-level **Mathematics**: Calculus, Linear Algebra, Probability, Statistics
+## Research and practice
 
-## 🎓 Academic Background
+- **Feature graphs.** I study which edges help graph neural networks learn interactions between columns in tabular data. [Read the preprint](https://arxiv.org/abs/2502.13471) or [view the seminar](https://yamchote-ppt.github.io/seminar_2_2025/presentation.html).
+- **Graph selection and missing data.** I’m exploring minimum description length for choosing graph structures and how to represent missing measurements during prediction.
+- **Manufacturing analytics.** I work on feature selection, predictive modeling and evaluation over time. [Selected projects](https://yamchote-ppt.github.io/#project)
 
-- 📌 Ph.D. Candidate, Computer Science – Mahidol University  
-  *(Focus: Machine Learning, Explainable AI, Graph Neural Networks)*  
-- 🎓 M.Sc. Mathematics – Chulalongkorn University (First-Class Honors)  
-- 🎓 B.Sc. Mathematics – Chulalongkorn University (First-Class Honors)  
+## Teaching
 
-## 👨‍🏫 Tutoring Experience
+I teach mathematics, algorithms, programming and data science. My teaching materials include worked examples and programming exercises.
 
-I've taught students from top institutions in Thailand and abroad:
-- **Mahidol University**
-- **Chulalongkorn University**
-- **KMITL**
-- **CU Engineering**
-- **University of Toronto**, **Imperial College London**, **Oxford**, **Stanford**
+- [Southeast Asia University courses](https://yamchote-ppt.github.io/teaching.html)
+- [Discrete Mathematics book](https://yamchote-ppt.github.io/discrete-ebook.html)
+- [AI prompting workshop](https://yamchote-ppt.github.io/teaching/genAISAU.html)
+- [Tutoring · เรียนพิเศษ](https://yamchote-ppt.github.io/TutorContact.html)
 
-## ✨ Teaching Style
+## Website
 
-- Emphasis on **conceptual understanding**, not rote memorization
-- **Visual explanations** and real-world analogies
-- Continuous support beyond classroom hours
-- Adaptable to Thai and international curricula
-
-## 🌐 Visit My Tutor Profile Page
-
-👉 [Tutor Profile Website](https://yamchote-ppt.github.io/tutor.html)
-
-## 📬 Contact
-
-- 📧 Email: [yamchote_p@outlook.com](mailto:yamchote_p@outlook.com)
-- 🔗 LinkedIn: [linkedin.com/in/phaphontee-yamchote](https://linkedin.com/in/phaphontee-yamchote)
-- 🌐 GitHub Page: [yamchote-ppt.github.io](https://yamchote-ppt.github.io)
-
----
-
-## 🔍 Related Keywords (for search)
-
-ติวเตอร์ Discrete Math | ติวเตอร์ดีสครีต | Tutor Python | Tutor Java | Tutor C | ติว Algorithms | ติวเขียนโปรแกรม | ติวมหาวิทยาลัย | Tutor in Thailand | Machine Learning Tutor | Data Science Mentor
+The profile lives in `index.html` and `profile.css`. The printable résumé lives in `resume.html`. To preview the site locally, run `python -m http.server 8000` from the repository root and open [localhost:8000](http://localhost:8000/).
