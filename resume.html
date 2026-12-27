@@ -4,46 +4,241 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="robots" content="noindex,nofollow">
-    <title>Phaphontee Yamchote | Education and experience</title>
+    <title>Phaphontee Yamchote | Data Scientist · Resume</title>
     <style>
-        body { margin: auto; padding: 2rem 6%; max-width: 760px; color: #e8edf2; background: #0d1117; font: 16px/1.55 system-ui, sans-serif }
-        a { color: inherit; text-underline-offset: .2em }
-        nav, article { display: flex; justify-content: space-between; align-items: baseline; gap: .5em 1em; flex-wrap: wrap }
-        button { background: #bb2029; color: white; padding: .55em 1em; border: none; border-radius: 6px; font: inherit; cursor: pointer }
-        article { border-top: 1px solid #667182; padding: 1em 0; break-inside: avoid }
-        h1 { font-size: clamp(1.6rem, 5vw, 2.6rem); margin-bottom: 0 }
-        h2 { color: #ff716f; font-size: 1.32em; margin-top: 2rem; break-after: avoid }
-        h3 { font-size: 1em; margin: 0 }
-        p { margin: .15em 0; color: #c8d1dc }
-        span { font-size: .93em }
+        :root {
+            color-scheme: dark;
+            --page: #10151e;
+            --ink: #f4f3ee;
+            --text: #c0c9d5;
+            --accent: #ff8077;
+            --rule: #354051;
+        }
+        :root.light {
+            color-scheme: light;
+            --page: #fafafa;
+            --ink: #131d2b;
+            --text: #344357;
+            --accent: #a82926;
+            --rule: #cad0d7;
+        }
+        * { box-sizing: border-box }
+        body { background: var(--page); color: var(--text); margin: auto; width: min(90%, 900px); font: 16px/1.55 system-ui,sans-serif; padding: 22px 0 64px }
+        nav, .top, .contact { display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px 20px }
+        nav { align-items: center; gap: 8px; font-size: .9em }
+        nav a { margin-right: auto; text-decoration: none }
+        button { border: 1px solid var(--rule); border-radius: 6px; background: transparent; padding: 9px 14px; color: var(--ink); font: inherit; cursor: pointer }
+        .print { color: #10151e; background: #ff8077; border-color: transparent; font-weight: 650 }
+        a { color: var(--ink); text-underline-offset: .23em; text-decoration-color: var(--accent) }
+        a:hover, button:hover { text-decoration: underline }
+        header { margin-top: 56px }
+        h1,h2,h3,p,ul,dl,dd { margin: 0 }
+        h1 { font: 400 clamp(2.1rem, 6.3vw, 4.1rem)/1.12 Georgia,serif; letter-spacing: -.045em; color: var(--ink) }
+        h1 span, .company { color: var(--accent) }
+        .title { margin: 7px 0 16px; color: var(--ink); font-size: 1.05em }
+        .contact { font-size: .91em }
+        h2 { font: bold .86em/1.4 ui-monospace,monospace; color: var(--accent); text-transform: uppercase; letter-spacing: .105em; border-bottom: 1px solid var(--rule); margin: 2.6em 0 1.2em; padding-bottom: .6em }
+        h3 { color: var(--ink); font-size: 1.11em; line-height: 1.4 }
+        .top { justify-content: space-between; gap: 2px 12px }
+        .date { font-size: .89em; font-variant-numeric: tabular-nums }
+        .company { margin: 2px 0 6px; font-weight: 550 }
+        article + article { margin-top: 24px }
+        ul { padding-left: 1.22em }
+        li + li { margin-top: .28em }
+        li::marker { color: var(--accent) }
+        dt,b { color: var(--ink); font-weight: 600 }
+        dl { display: grid; grid-template-columns: 24% 1fr; gap: 9px 20px }
+        .continuation { display: none }
+        .more { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px 20px }
+        @media screen and (max-width: 610px) {
+            header { margin-top: 32px }
+            nav { font-size: .8em }
+            button { padding: 8px }
+            .top { display: grid }
+            dl { display: block }
+            dd { margin-bottom: 12px }
+            .contact { gap: 6px 14px }
+        }
         @media print {
-            nav { display:none }
-            body, p, h2 { color: black; background: white }
-            body { font-size: 10pt; padding: 0 }
-            article { padding: .45em 0 }
-            h1, h2 { margin-top: .6em }
+            @page { size: A4; margin: 13mm 15mm }
+            :root, :root.light { --page: white; --ink: #10151e; --text: #243143; --accent: #922f2b; --rule: #a9b3c2; color-scheme: light }
+            body { width: 100%; padding: 0; font: 10pt/1.27 Arial,sans-serif }
+            nav, .more, h1 span { display: none }
+            header { margin: 0 }
+            h1 { font-size: 25pt }
+            .title { margin: 2pt 0 5pt }
+            h2 { font-size: 10pt; margin: 11pt 0 5pt; padding-bottom: 3pt; break-after: avoid }
+            h3 { font-size: 10.8pt }
+            .company { margin: 0 0 2pt }
+            article, li { break-inside: avoid }
+            article + article { margin-top: 6pt }
+            li + li { margin-top: 1.5pt }
+            dl { gap: 3pt 10pt }
+            .second { break-before: page }
+            .continuation { display: block; font-weight: bold; font-size: 10pt }
+            a { color: inherit; text-decoration: none }
         }
     </style>
 </head>
 <body>
-    <nav><a href="index.html">← Home</a><button onclick="window.print()">Print / Save PDF</button></nav>
-    <h1>Phaphontee Yamchote</h1>
-    <p lang="th">ปพนธีร์ แย้มโชติ (เต้ย)</p>
-    <a href="mailto:yamchote_p@outlook.com">yamchote_p@outlook.com</a> · <a href="https://linkedin.com/in/phaphontee-yamchote">LinkedIn</a>
-    <h2>Experience</h2>
-    <article><div><h3>Scientist 2, Data Science</h3>Western Digital</div><span>Sep 2026 – Present</span></article>
-    <article><div><h3>Data Scientist / AI Developer</h3>AXONS</div><span>2026</span></article>
-    <article><div><h3>Lecturer in Computer Science and Engineering</h3>Southeast Asia University</div><span>Started Jun 2025</span></article>
-    <article><div><h3>Machine Learning Consultant</h3>Fusion Solution</div><span>Jul – Nov 2025</span></article>
-    <article><div><h3>Data Science and Analytics Mentor</h3>We-Stride Institute of Technology</div><span>Started Oct 2024</span></article>
-    <article><div><h3>Data and AI Engineer</h3>Fusion Solution</div><span>Sep 2024 – May 2025</span></article>
-    <article><div><h3>Intern</h3>Japan Advanced Institute of Science and Technology</div><span>Jun – Aug 2024</span></article>
-    <article><div><h3>Invited Mathematics and Computing Teacher</h3>Chanpradittaram-Wittayakom School</div><span>Oct 2023 – Mar 2024</span></article>
-    <article><div><h3>Assistant Data Scientist</h3>Mahidol University</div><span>Aug 2022 – Dec 2023</span></article>
-    <article><div><h3>Data Analyst</h3>KPMG Phoomchai Audit</div><span>Oct 2020 – Mar 2021</span></article>
-    <h2>Education</h2>
-    <article><div><h3>Ph.D. Candidate in Computer Science</h3>Mahidol University</div><span>Aug 2021 – Present</span></article>
-    <article><div><h3>M.Sc. in Mathematics</h3>Chulalongkorn University</div><span>Aug 2017 – Jan 2021</span></article>
-    <article><div><h3>B.Sc. in Mathematics</h3>Chulalongkorn University</div><span>May 2012 – Jun 2016</span></article>
+    <nav aria-label="Resume controls">
+        <a href="index.html">← Profile</a>
+        <button id="theme" hidden>Light mode</button>
+        <button class="print" onclick="window.print()">Print / Save PDF</button>
+    </nav>
+    <main>
+        <header>
+            <h1>Phaphontee Yamchote<span>.</span></h1>
+            <p class="title">Data Scientist · Educator &nbsp; <span lang="th">ปพนธีร์ แย้มโชติ (เต้ย)</span></p>
+            <div class="contact">
+                <a href="mailto:yamchote_p@outlook.com">yamchote_p@outlook.com</a>
+                <a href="https://linkedin.com/in/phaphontee-yamchote">LinkedIn</a>
+                <a href="https://github.com/yamchote-ppt">GitHub</a>
+                <a href="https://yamchote-ppt.github.io/">yamchote-ppt.github.io</a>
+            </div>
+        </header>
+        <section>
+            <h2>Professional summary</h2>
+            <p>Data scientist at Western Digital with a background in mathematics and computer science. I build predictive models and analysis tools for manufacturing engineers. My earlier work spans retail data pipelines, logistics optimization and audit automation. I also teach mathematics, programming and data science.</p>
+        </section>
+        <section>
+            <h2>Professional experience</h2>
+            <article>
+                <div class="top"><h3>Scientist 2, Data Science</h3><span class="date">Sep 2026 – Present</span></div>
+                <p class="company">Western Digital</p>
+                <ul>
+                    <li>Work with manufacturing engineers to define prediction targets and decide how to measure model performance.</li>
+                    <li>Compare candidate models on later production data to assess how well they perform over time.</li>
+                    <li>Build tools that let engineers explore measurements and review predictions.</li>
+                </ul>
+            </article>
+            <article>
+                <div class="top"><h3>Data Scientist / AI Developer</h3><span class="date">2026</span></div>
+                <p class="company">AXONS</p>
+                <ul><li>Worked with data engineering and AI teams on machine learning applications and the data pipelines supporting them.</li></ul>
+            </article>
+            <article>
+                <div class="top"><h3>Machine Learning Consultant</h3><span class="date">Jul – Nov 2025</span></div>
+                <p class="company">Fusion Solution</p>
+                <ul><li>Assessed the feasibility of proposed machine learning projects and advised clients on model architecture and implementation.</li></ul>
+            </article>
+            <article>
+                <div class="top"><h3>Data and AI Engineer</h3><span class="date">Sep 2024 – May 2025</span></div>
+                <p class="company">Fusion Solution</p>
+                <ul>
+                    <li>Built PySpark pipelines to move data from on-premises databases into Microsoft Fabric for retail analytics.</li>
+                    <li>Developed predictive models for retail planning and trained client teams to build models in Azure Machine Learning.</li>
+                </ul>
+            </article>
+            <article>
+                <div class="top"><h3>Intern</h3><span class="date">Jun – Aug 2024</span></div>
+                <p class="company">Japan Advanced Institute of Science and Technology (JAIST)</p>
+                <ul><li>Presented Streamlit and LangChain as tools for building data science and AI applications.</li></ul>
+            </article>
+            <article>
+                <div class="top"><h3>Assistant Data Scientist</h3><span class="date">Aug 2022 – Dec 2023</span></div>
+                <p class="company">I3-Lab, Faculty of ICT, Mahidol University</p>
+                <ul><li>Analyzed manufacturing data and developed predictive models for an industry collaboration.</li></ul>
+            </article>
+            <article>
+                <div class="top"><h3>Data Analyst</h3><span class="date">Oct 2020 – Mar 2021</span></div>
+                <p class="company">KPMG Phoomchai Audit</p>
+                <ul>
+                    <li>Built Power BI dashboards to help audit teams examine client transactions.</li>
+                    <li>Automated balance sheet rounding with Python and integer programming, reducing processing time from <b>5–10 minutes to 1–2 seconds per job</b>.</li>
+                </ul>
+            </article>
+        </section>
+        <section>
+            <h2>Technical skills</h2>
+            <dl>
+                <dt>Programming</dt><dd>Python, SQL, Java, C/C++, JavaScript, R</dd>
+                <dt>Modeling</dt><dd>scikit-learn, LightGBM, XGBoost, PyTorch, TensorFlow, Optuna, Pyomo</dd>
+                <dt>Data and analytics</dt><dd>pandas, PySpark, Microsoft Fabric, Azure Machine Learning, Power BI</dd>
+                <dt>Applications</dt><dd>Django, Streamlit, Celery, Docker, Git, Linux</dd>
+            </dl>
+        </section>
+        <div class="second">
+            <p class="continuation">Phaphontee Yamchote &nbsp; / &nbsp; Data Scientist · Educator</p>
+            <section id="projects">
+                <h2>Selected projects</h2>
+                <article>
+                    <h3>Order recommendations and truck loading</h3>
+                    <p>Developed a model to recommend products and quantities for individual agents. Built an optimization model to allocate orders across available truck capacity.</p>
+                </article>
+                <article>
+                    <h3>Retail data platform</h3>
+                    <p>Created extraction and transformation jobs in PySpark to bring retail data into Microsoft Fabric for analysis and Power BI reporting.</p>
+                </article>
+                <article>
+                    <h3><a href="assets/streamlit%20web%20app%20UI.pdf">Machine learning job submission</a></h3>
+                    <p>Built a Streamlit interface to submit training jobs to Celery workers so users could run long tasks in the background.</p>
+                </article>
+                <article>
+                    <h3><a href="https://github.com/yamchote-ppt/maximizeInterestProfit">Deposit allocation across interest rate tiers</a></h3>
+                    <p>Used Python and Pyomo to allocate a fixed budget across accounts and maximize annual interest under tiered rates.</p>
+                </article>
+            </section>
+            <section>
+                <h2>Teaching and mentoring</h2>
+                <article>
+                    <div class="top"><h3>Lecturer in Computer Science and Engineering</h3><span class="date">Started Jun 2025</span></div>
+                    <p class="company">Faculty of Business Administration, Southeast Asia University</p>
+                    <ul>
+                        <li>Taught discrete mathematics, data structures, algorithms and programming to IT students.</li>
+                        <li>Designed course materials and advised students on programming projects.</li>
+                    </ul>
+                </article>
+                <article>
+                    <div class="top"><h3>Data Science and Analytics Mentor</h3><span class="date">Started Oct 2024</span></div>
+                    <p class="company">We-Stride Institute of Technology</p>
+                    <ul><li>Taught mathematics and Python for data science and guided bootcamp and master’s students through applied projects.</li></ul>
+                </article>
+                <article>
+                    <div class="top"><h3>Invited Mathematics and Computing Teacher</h3><span class="date">Oct 2023 – Mar 2024</span></div>
+                    <p class="company">Chanpradittaram-Wittayakom School</p>
+                    <ul><li>Taught Scratch and Python and prepared secondary school students for mathematics competitions.</li></ul>
+                </article>
+            </section>
+            <section>
+                <h2>Training and workshops</h2>
+                <ul>
+                    <li><b>Metropolitan Electricity Authority and Bangkok Glass</b> · AI automation and introductory prompting workshops, 2025.</li>
+                    <li><b>We-Stride</b> · Workshops on data analytics careers and practical AI skills, 2025.</li>
+                    <li><b>DoHome and Siam City Cement</b> · Azure Machine Learning and demand forecasting for cement and mortar, 2024–2025.</li>
+                    <li><b>Mahidol University</b> · Invited talk on AI, 2024.</li>
+                    <li><b>Office of the National Water Resources</b> · AI for data analytics, 2023.</li>
+                </ul>
+            </section>
+            <section>
+                <h2>Education</h2>
+                <article>
+                    <div class="top"><h3>Ph.D. Candidate in Computer Science</h3><span class="date">Aug 2021 – Present</span></div>
+                    <p>Faculty of ICT, Mahidol University</p>
+                </article>
+                <article>
+                    <div class="top"><h3>M.Sc. in Mathematics</h3><span class="date">Aug 2017 – Jan 2021</span></div>
+                    <p>Chulalongkorn University</p>
+                </article>
+                <article>
+                    <div class="top"><h3>B.Sc. in Mathematics</h3><span class="date">May 2012 – Jun 2016</span></div>
+                    <p>Chulalongkorn University</p>
+                </article>
+            </section>
+            <section>
+                <h2>Languages</h2>
+                <p>Thai (native) · English (professional working proficiency)</p>
+            </section>
+            <div class="more"><a href="teaching.html">Course materials</a><a href="TutorContact.html">Tutor Profile</a><a href="index.html">Back to profile</a></div>
+        </div>
+    </main>
+    <script>
+        const theme = document.getElementById('theme');
+        theme.hidden = false;
+        theme.addEventListener('click', () => {
+            const light = document.documentElement.classList.toggle('light');
+            theme.textContent = light ? 'Dark mode' : 'Light mode';
+        });
+    </script>
 </body>
 </html>
